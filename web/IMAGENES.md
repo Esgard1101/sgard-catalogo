@@ -49,3 +49,7 @@ Las imágenes son ilustrativas de una demo con negocio ficticio. No usar fotos d
 | `products/tornillo-drywall` | `src/assets/img/ferreteria-demo/products/tornillo-drywall.jpg` | 800x800 (1:1) | Fotografía de catálogo e-commerce de "Tornillo drywall 1" x 100", producto genérico aislado y centrado, fondo crema cálido liso, luz suave de estudio, sombra suave; sin texto, sin logos, sin marcas comerciales, sin personas reconocibles, sin marcas de agua. |
 
 Total: 30 imágenes.
+
+## WebP
+
+Después de generar o recortar, correr `python scripts/to-webp.py` desde `web/`. Crea un `.webp` junto a cada JPG de `src/assets/img/`; la web prefiere WebP y el bot de WhatsApp sigue usando el JPG (WhatsApp solo acepta JPG/PNG).
