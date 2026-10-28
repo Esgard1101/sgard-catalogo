@@ -1,0 +1,867 @@
+{
+  "slug": "ferreteria-demo",
+  "name": "Ferretería La Llave",
+  "tagline": "Materiales, gasfitería y electricidad",
+  "demo": true,
+  "currency": "PEN",
+  "whatsapp": "",
+  "theme": {
+    "primary": "#e8a317",
+    "primaryText": "#1f1a10"
+  },
+  "landing": {
+    "greeting": "Hola 👋 ¿Qué necesitas para tu obra?",
+    "headline": "Todo para tu obra, sin hacer cola",
+    "subheadline": "Arma tu pedido y envíalo por WhatsApp. Te confirmamos stock, precio final y entrega.",
+    "cta": "Armar pedido",
+    "heroImage": "hero",
+    "highlights": [
+      {
+        "icon": "🛒",
+        "title": "Pedido listo",
+        "text": "Llega ordenado a WhatsApp."
+      },
+      {
+        "icon": "🚚",
+        "title": "Delivery o recojo",
+        "text": "Lo coordinamos contigo."
+      },
+      {
+        "icon": "📐",
+        "title": "Medidas exactas",
+        "text": "Tubos, cables y fierros."
+      }
+    ],
+    "hours": "Lun a sáb · 8 a. m. – 7 p. m. (ficticio)",
+    "address": "Dirección ficticia de demostración",
+    "promo": {
+      "eyebrow": "Promoción de ejemplo",
+      "title": "Kit de gasfitería",
+      "text": "Tubos, codos y llave de paso en un solo pedido.",
+      "cta": "Ver gasfitería",
+      "categoryId": "gasfiteria",
+      "image": "promo"
+    }
+  },
+  "settings": {
+    "pickupAddress": "Dirección ficticia de demostración",
+    "deliveryNote": "El costo de delivery se confirma por WhatsApp.",
+    "payments": [
+      "Yape",
+      "Plin",
+      "Efectivo",
+      "Transferencia"
+    ],
+    "faq": [
+      {
+        "id": "factura",
+        "question": "¿Emiten boleta o factura?",
+        "keywords": [
+          "factura",
+          "boleta",
+          "ruc",
+          "comprobante"
+        ],
+        "answer": "Sí, emitimos boleta o factura electrónica. Si necesitas factura, indícanos tu RUC al confirmar el pedido."
+      },
+      {
+        "id": "mayor",
+        "question": "¿Venden al por mayor?",
+        "keywords": [
+          "mayor",
+          "mayorista",
+          "al por mayor",
+          "volumen",
+          "descuento"
+        ],
+        "answer": "Sí. Para cantidades grandes envíanos tu lista y te cotizamos un precio especial."
+      },
+      {
+        "id": "proforma",
+        "question": "¿Hacen proformas?",
+        "keywords": [
+          "proforma",
+          "cotizacion",
+          "cotizar",
+          "presupuesto"
+        ],
+        "answer": "Sí, armamos proformas. Envíanos la lista de materiales y te la mandamos por este chat."
+      }
+    ]
+  },
+  "categories": [
+    {
+      "id": "construccion",
+      "name": "Construcción",
+      "icon": "🧱",
+      "image": "categories/construccion"
+    },
+    {
+      "id": "gasfiteria",
+      "name": "Gasfitería",
+      "icon": "🚰",
+      "image": "categories/gasfiteria"
+    },
+    {
+      "id": "electricidad",
+      "name": "Electricidad",
+      "icon": "💡",
+      "image": "categories/electricidad"
+    },
+    {
+      "id": "pinturas",
+      "name": "Pinturas",
+      "icon": "🎨",
+      "image": "categories/pinturas"
+    },
+    {
+      "id": "herramientas",
+      "name": "Herramientas",
+      "icon": "🔨",
+      "image": "categories/herramientas"
+    },
+    {
+      "id": "fijaciones",
+      "name": "Fijaciones",
+      "icon": "🔩",
+      "image": "categories/fijaciones"
+    }
+  ],
+  "products": [
+    {
+      "id": "cemento-42",
+      "categoryId": "construccion",
+      "name": "Cemento Portland Tipo I 42.5 kg",
+      "unit": "bolsa",
+      "price": 3050,
+      "icon": "🧱",
+      "active": true,
+      "badge": "Más pedido",
+      "featured": true,
+      "description": "Uso general en obra",
+      "image": "products/cemento-42",
+      "tags": [
+        "cemento",
+        "bolsa de cemento",
+        "portland"
+      ],
+      "facets": {
+        "tipo": "cemento",
+        "uso": "construcción"
+      }
+    },
+    {
+      "id": "fierro-corrugado",
+      "categoryId": "construccion",
+      "name": "Fierro corrugado 9 m",
+      "unit": "varilla",
+      "price": 1290,
+      "icon": "🏗️",
+      "active": true,
+      "optionGroups": [
+        {
+          "id": "diametro",
+          "name": "Diámetro",
+          "options": [
+            {
+              "id": "1-4",
+              "name": "1/4\"",
+              "priceDelta": 0
+            },
+            {
+              "id": "3-8",
+              "name": "3/8\"",
+              "priceDelta": 1400
+            },
+            {
+              "id": "1-2",
+              "name": "1/2\"",
+              "priceDelta": 3300
+            }
+          ]
+        }
+      ],
+      "featured": true,
+      "description": "Varilla de 9 m",
+      "image": "products/fierro-corrugado",
+      "tags": [
+        "fierro",
+        "varilla",
+        "acero corrugado",
+        "fierro de construcción"
+      ],
+      "facets": {
+        "tipo": "fierro",
+        "uso": "construcción",
+        "material": "acero"
+      }
+    },
+    {
+      "id": "ladrillo-kk",
+      "categoryId": "construccion",
+      "name": "Ladrillo King Kong 18 huecos",
+      "unit": "unidad",
+      "price": 85,
+      "icon": "🧱",
+      "active": true,
+      "description": "Precio por unidad",
+      "image": "products/ladrillo-kk",
+      "tags": [
+        "ladrillo",
+        "king kong",
+        "kk"
+      ],
+      "facets": {
+        "tipo": "ladrillo",
+        "uso": "construcción"
+      }
+    },
+    {
+      "id": "tubo-pvc-agua",
+      "categoryId": "gasfiteria",
+      "name": "Tubo PVC agua 5 m",
+      "unit": "unidad",
+      "price": 790,
+      "icon": "🚰",
+      "active": true,
+      "optionGroups": [
+        {
+          "id": "medida",
+          "name": "Medida",
+          "options": [
+            {
+              "id": "1-2",
+              "name": "1/2\"",
+              "priceDelta": 0
+            },
+            {
+              "id": "3-4",
+              "name": "3/4\"",
+              "priceDelta": 450
+            },
+            {
+              "id": "1",
+              "name": "1\"",
+              "priceDelta": 1010
+            }
+          ]
+        }
+      ],
+      "badge": "Popular",
+      "featured": true,
+      "description": "Para agua fría, 5 m",
+      "image": "products/tubo-pvc-agua",
+      "tags": [
+        "tubo",
+        "tubería",
+        "caño",
+        "agua fría",
+        "pvc"
+      ],
+      "facets": {
+        "tipo": "tubo",
+        "uso": "agua",
+        "material": "pvc"
+      }
+    },
+    {
+      "id": "tubo-pvc-desague",
+      "categoryId": "gasfiteria",
+      "name": "Tubo PVC desagüe 3 m",
+      "unit": "unidad",
+      "price": 1290,
+      "icon": "🪠",
+      "active": true,
+      "description": "Para desagüe y ventilación",
+      "optionGroups": [
+        {
+          "id": "medida",
+          "name": "Medida",
+          "options": [
+            {
+              "id": "2",
+              "name": "2\"",
+              "priceDelta": 0
+            },
+            {
+              "id": "3",
+              "name": "3\"",
+              "priceDelta": 800
+            },
+            {
+              "id": "4",
+              "name": "4\"",
+              "priceDelta": 1500
+            }
+          ]
+        }
+      ],
+      "image": "products/tubo-pvc-desague",
+      "tags": [
+        "tubo",
+        "tubería",
+        "caño",
+        "desagüe",
+        "sanitario",
+        "pvc"
+      ],
+      "facets": {
+        "tipo": "tubo",
+        "uso": "desagüe",
+        "material": "pvc"
+      }
+    },
+    {
+      "id": "codo-pvc",
+      "categoryId": "gasfiteria",
+      "name": "Codo PVC 90°",
+      "unit": "unidad",
+      "price": 80,
+      "icon": "🔧",
+      "active": true,
+      "optionGroups": [
+        {
+          "id": "medida",
+          "name": "Medida",
+          "options": [
+            {
+              "id": "1-2",
+              "name": "1/2\"",
+              "priceDelta": 0
+            },
+            {
+              "id": "3-4",
+              "name": "3/4\"",
+              "priceDelta": 40
+            }
+          ]
+        }
+      ],
+      "image": "products/codo-pvc",
+      "tags": [
+        "codo",
+        "conexión",
+        "accesorio",
+        "90 grados",
+        "pvc"
+      ],
+      "facets": {
+        "tipo": "conexión",
+        "uso": "agua",
+        "material": "pvc"
+      }
+    },
+    {
+      "id": "llave-paso",
+      "categoryId": "gasfiteria",
+      "name": "Llave de paso 1/2\"",
+      "unit": "unidad",
+      "price": 1890,
+      "icon": "🚿",
+      "active": true,
+      "image": "products/llave-paso",
+      "tags": [
+        "llave",
+        "llave de paso",
+        "válvula",
+        "caño"
+      ],
+      "facets": {
+        "tipo": "llave",
+        "uso": "agua"
+      }
+    },
+    {
+      "id": "tubo-pvc-electrico",
+      "categoryId": "electricidad",
+      "name": "Tubo PVC eléctrico 3 m",
+      "unit": "unidad",
+      "price": 450,
+      "icon": "⚡",
+      "active": true,
+      "description": "Para pasar cables",
+      "optionGroups": [
+        {
+          "id": "medida",
+          "name": "Medida",
+          "options": [
+            {
+              "id": "3-4",
+              "name": "3/4\"",
+              "priceDelta": 0
+            },
+            {
+              "id": "1",
+              "name": "1\"",
+              "priceDelta": 250
+            }
+          ]
+        }
+      ],
+      "image": "products/tubo-pvc-electrico",
+      "tags": [
+        "tubo",
+        "tubería eléctrica",
+        "conduit",
+        "pvc"
+      ],
+      "facets": {
+        "tipo": "tubo",
+        "uso": "electricidad",
+        "material": "pvc"
+      }
+    },
+    {
+      "id": "cable-thw",
+      "categoryId": "electricidad",
+      "name": "Cable THW",
+      "unit": "metro",
+      "price": 180,
+      "icon": "🔌",
+      "active": true,
+      "optionGroups": [
+        {
+          "id": "calibre",
+          "name": "Calibre",
+          "options": [
+            {
+              "id": "14",
+              "name": "14 AWG",
+              "priceDelta": 0
+            },
+            {
+              "id": "12",
+              "name": "12 AWG",
+              "priceDelta": 70
+            }
+          ]
+        },
+        {
+          "id": "color",
+          "name": "Color",
+          "options": [
+            {
+              "id": "rojo",
+              "name": "Rojo",
+              "priceDelta": 0
+            },
+            {
+              "id": "negro",
+              "name": "Negro",
+              "priceDelta": 0
+            },
+            {
+              "id": "blanco",
+              "name": "Blanco",
+              "priceDelta": 0
+            },
+            {
+              "id": "amarillo",
+              "name": "Amarillo",
+              "priceDelta": 0
+            }
+          ]
+        }
+      ],
+      "featured": true,
+      "description": "Precio por metro",
+      "image": "products/cable-thw",
+      "tags": [
+        "cable",
+        "alambre",
+        "thw",
+        "conductor",
+        "cable eléctrico"
+      ],
+      "facets": {
+        "tipo": "cable",
+        "uso": "instalación fija",
+        "material": "cobre"
+      }
+    },
+    {
+      "id": "cable-mellizo",
+      "categoryId": "electricidad",
+      "name": "Cable mellizo 2x16 AWG",
+      "unit": "metro",
+      "price": 220,
+      "icon": "🔌",
+      "active": true,
+      "description": "Para extensiones y artefactos",
+      "image": "products/cable-mellizo",
+      "tags": [
+        "cable",
+        "mellizo",
+        "extensión",
+        "cordón"
+      ],
+      "facets": {
+        "tipo": "cable",
+        "uso": "extensiones",
+        "material": "cobre"
+      }
+    },
+    {
+      "id": "tomacorriente-doble",
+      "categoryId": "electricidad",
+      "name": "Tomacorriente doble",
+      "unit": "unidad",
+      "price": 890,
+      "icon": "🔌",
+      "active": true,
+      "image": "products/tomacorriente-doble",
+      "tags": [
+        "tomacorriente",
+        "enchufe",
+        "toma"
+      ],
+      "facets": {
+        "tipo": "tomacorriente",
+        "uso": "electricidad"
+      }
+    },
+    {
+      "id": "foco-led-9w",
+      "categoryId": "electricidad",
+      "name": "Foco LED 9 W",
+      "unit": "unidad",
+      "price": 650,
+      "icon": "💡",
+      "active": true,
+      "optionGroups": [
+        {
+          "id": "luz",
+          "name": "Luz",
+          "options": [
+            {
+              "id": "blanca",
+              "name": "Blanca",
+              "priceDelta": 0
+            },
+            {
+              "id": "calida",
+              "name": "Cálida",
+              "priceDelta": 0
+            }
+          ]
+        }
+      ],
+      "image": "products/foco-led-9w",
+      "tags": [
+        "foco",
+        "bombilla",
+        "led",
+        "luz",
+        "lámpara"
+      ],
+      "facets": {
+        "tipo": "foco",
+        "uso": "iluminación"
+      }
+    },
+    {
+      "id": "pintura-latex",
+      "categoryId": "pinturas",
+      "name": "Pintura látex 1 galón",
+      "unit": "galón",
+      "price": 3490,
+      "icon": "🎨",
+      "active": true,
+      "optionGroups": [
+        {
+          "id": "color",
+          "name": "Color",
+          "options": [
+            {
+              "id": "blanco",
+              "name": "Blanco",
+              "priceDelta": 0
+            },
+            {
+              "id": "marfil",
+              "name": "Marfil",
+              "priceDelta": 0
+            },
+            {
+              "id": "gris-perla",
+              "name": "Gris perla",
+              "priceDelta": 300
+            }
+          ]
+        }
+      ],
+      "badge": "Nuevo color",
+      "featured": true,
+      "description": "Interior y exterior",
+      "image": "products/pintura-latex",
+      "tags": [
+        "pintura",
+        "látex",
+        "pintura de pared"
+      ],
+      "facets": {
+        "tipo": "pintura",
+        "superficie": "pared",
+        "uso": "acabados"
+      }
+    },
+    {
+      "id": "pintura-esmalte",
+      "categoryId": "pinturas",
+      "name": "Esmalte sintético 1/4 galón",
+      "unit": "unidad",
+      "price": 2290,
+      "icon": "🎨",
+      "active": true,
+      "description": "Para madera y metal",
+      "optionGroups": [
+        {
+          "id": "color",
+          "name": "Color",
+          "options": [
+            {
+              "id": "blanco",
+              "name": "Blanco",
+              "priceDelta": 0
+            },
+            {
+              "id": "negro",
+              "name": "Negro",
+              "priceDelta": 0
+            },
+            {
+              "id": "rojo",
+              "name": "Rojo",
+              "priceDelta": 0
+            }
+          ]
+        }
+      ],
+      "image": "products/pintura-esmalte",
+      "tags": [
+        "pintura",
+        "esmalte",
+        "sintético",
+        "puerta",
+        "madera"
+      ],
+      "facets": {
+        "tipo": "pintura",
+        "superficie": "madera y metal",
+        "uso": "acabados"
+      }
+    },
+    {
+      "id": "pintura-anticorrosiva",
+      "categoryId": "pinturas",
+      "name": "Pintura anticorrosiva 1/4 galón",
+      "unit": "unidad",
+      "price": 2690,
+      "icon": "🛡️",
+      "active": true,
+      "description": "Protege rejas y estructuras",
+      "optionGroups": [
+        {
+          "id": "color",
+          "name": "Color",
+          "options": [
+            {
+              "id": "gris",
+              "name": "Gris",
+              "priceDelta": 0
+            },
+            {
+              "id": "rojo-oxido",
+              "name": "Rojo óxido",
+              "priceDelta": 0
+            }
+          ]
+        }
+      ],
+      "image": "products/pintura-anticorrosiva",
+      "tags": [
+        "pintura",
+        "anticorrosivo",
+        "anticorrosiva",
+        "óxido",
+        "reja"
+      ],
+      "facets": {
+        "tipo": "pintura",
+        "superficie": "metal",
+        "uso": "protección"
+      }
+    },
+    {
+      "id": "brocha-3",
+      "categoryId": "pinturas",
+      "name": "Brocha 3\"",
+      "unit": "unidad",
+      "price": 690,
+      "icon": "🖌️",
+      "active": true,
+      "image": "products/brocha-3",
+      "tags": [
+        "brocha",
+        "pincel"
+      ],
+      "facets": {
+        "tipo": "brocha",
+        "uso": "acabados"
+      }
+    },
+    {
+      "id": "martillo-16oz",
+      "categoryId": "herramientas",
+      "name": "Martillo de uña 16 oz",
+      "unit": "unidad",
+      "price": 2890,
+      "icon": "🔨",
+      "active": true,
+      "image": "products/martillo-16oz",
+      "tags": [
+        "martillo",
+        "comba chica"
+      ],
+      "facets": {
+        "tipo": "martillo",
+        "uso": "herramienta"
+      }
+    },
+    {
+      "id": "wincha-5m",
+      "categoryId": "herramientas",
+      "name": "Wincha 5 m",
+      "unit": "unidad",
+      "price": 1590,
+      "icon": "📏",
+      "active": true,
+      "image": "products/wincha-5m",
+      "tags": [
+        "wincha",
+        "cinta métrica",
+        "metro",
+        "flexómetro"
+      ],
+      "facets": {
+        "tipo": "wincha",
+        "uso": "herramienta"
+      }
+    },
+    {
+      "id": "llave-stilson",
+      "categoryId": "herramientas",
+      "name": "Llave stilson 14\"",
+      "unit": "unidad",
+      "price": 4590,
+      "icon": "🔧",
+      "active": true,
+      "description": "Para tubos y tuercas grandes",
+      "image": "products/llave-stilson",
+      "tags": [
+        "llave",
+        "llave stilson",
+        "llave de tubo"
+      ],
+      "facets": {
+        "tipo": "llave",
+        "uso": "herramienta",
+        "material": "acero"
+      }
+    },
+    {
+      "id": "llave-francesa",
+      "categoryId": "herramientas",
+      "name": "Llave francesa 10\"",
+      "unit": "unidad",
+      "price": 3290,
+      "icon": "🔧",
+      "active": true,
+      "description": "Llave ajustable",
+      "image": "products/llave-francesa",
+      "tags": [
+        "llave",
+        "llave francesa",
+        "llave ajustable",
+        "llave inglesa"
+      ],
+      "facets": {
+        "tipo": "llave",
+        "uso": "herramienta",
+        "material": "acero"
+      }
+    },
+    {
+      "id": "clavos-acero",
+      "categoryId": "fijaciones",
+      "name": "Clavos de acero",
+      "unit": "kg",
+      "price": 750,
+      "icon": "📌",
+      "active": true,
+      "optionGroups": [
+        {
+          "id": "largo",
+          "name": "Largo",
+          "options": [
+            {
+              "id": "1",
+              "name": "1\"",
+              "priceDelta": 0
+            },
+            {
+              "id": "2",
+              "name": "2\"",
+              "priceDelta": 0
+            },
+            {
+              "id": "3",
+              "name": "3\"",
+              "priceDelta": 50
+            }
+          ]
+        }
+      ],
+      "description": "Precio por kilo",
+      "image": "products/clavos-acero",
+      "tags": [
+        "clavo",
+        "clavos"
+      ],
+      "facets": {
+        "tipo": "clavo",
+        "uso": "fijación",
+        "material": "acero"
+      }
+    },
+    {
+      "id": "tornillo-drywall",
+      "categoryId": "fijaciones",
+      "name": "Tornillo drywall 1\" x 100",
+      "unit": "bolsa",
+      "price": 590,
+      "icon": "🔩",
+      "active": true,
+      "image": "products/tornillo-drywall",
+      "tags": [
+        "tornillo",
+        "drywall",
+        "autorroscante"
+      ],
+      "facets": {
+        "tipo": "tornillo",
+        "uso": "fijación"
+      }
+    }
+  ],
+  "bot": {
+    "greeting": "¡Hola! 👋 Soy el asistente de *Ferretería La Llave* (demo). Te ayudo a encontrar productos y armar tu pedido.",
+    "facetQuestions": {
+      "uso": "¿Para qué lo vas a usar?",
+      "superficie": "¿Sobre qué superficie vas a pintar?",
+      "tipo": "¿Qué tipo de producto buscas?",
+      "material": "¿De qué material lo necesitas?"
+    },
+    "handoffHours": 2
+  }
+}

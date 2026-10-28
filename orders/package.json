@@ -1,0 +1,19 @@
+{
+  "name": "@sgard/orders",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/main.ts",
+    "start": "tsx src/main.ts",
+    "seed": "tsx scripts/seed.ts",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@sgard/core": "*"
+  },
+  "devDependencies": {
+    "tsx": "^4.23.15"
+  }
+}

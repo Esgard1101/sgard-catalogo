@@ -1,0 +1,25 @@
+{
+  "name": "@sgard/bot",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/engine/index.ts",
+    "./types": "./src/types.ts",
+    "./compact": "./src/channels/compact.ts"
+  },
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "start": "tsx src/server.ts",
+    "index-images": "tsx scripts/index-images.ts",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.3.0",
+    "@sgard/core": "*"
+  },
+  "devDependencies": {
+    "tsx": "^4.23.15"
+  }
+}

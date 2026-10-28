@@ -1,0 +1,9 @@
+node_modules
+dist
+.data
+*.local
+.env
+!.env.example
+
+# Originales PNG de imágenes generadas (las JPG usadas están en public/)
+web/marca/*/generadas/

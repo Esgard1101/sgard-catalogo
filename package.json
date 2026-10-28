@@ -1,0 +1,27 @@
+{
+  "name": "sgard-catalogo",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "workspaces": [
+    "core",
+    "ui",
+    "web",
+    "admin",
+    "orders",
+    "bot"
+  ],
+  "scripts": {
+    "test": "npm run test --workspaces --if-present",
+    "build": "npm run build -w @sgard/web -w @sgard/admin",
+    "dev:web": "npm run dev -w @sgard/web",
+    "dev:admin": "npm run dev -w @sgard/admin",
+    "dev:orders": "npm run dev -w @sgard/orders",
+    "dev:bot": "npm run dev -w @sgard/bot"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.2",
+    "typescript": "~6.0.3",
+    "vitest": "^5.0.5"
+  }
+}
