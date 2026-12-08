@@ -6,11 +6,24 @@ export interface Option {
   priceDelta: number
 }
 
-// Fase 0: la interfaz solo maneja grupos de selección única (min 1, max 1).
+// Por defecto un grupo es de selección única obligatoria (min 1, max 1).
+// Con max > 1 es de selección múltiple (extras); con min 0 es opcional.
+// En el carrito, una selección múltiple se guarda como ids separados por coma.
 export interface OptionGroup {
   id: string
   name: string
   options: Option[]
+  min?: number
+  max?: number
+}
+
+// Texto que el comprador escribe para un producto (dedicatoria, nombre, texto de la torta).
+export interface CustomField {
+  id: string
+  label: string
+  placeholder?: string
+  maxLength?: number
+  required?: boolean
 }
 
 export interface Product {
@@ -27,6 +40,9 @@ export interface Product {
   featured?: boolean
   active: boolean
   optionGroups?: OptionGroup[]
+  customFields?: CustomField[]
+  // Horas mínimas de anticipación para este producto (se suma a la regla de la tienda).
+  leadHours?: number
   // Campos semánticos para la búsqueda del bot: sinónimos y facetas (faceta → valor).
   tags?: string[]
   facets?: Record<string, string>
@@ -51,6 +67,34 @@ export interface GeoPoint {
   longitude: number
 }
 
+export interface DeliverySlot {
+  id: string
+  label: string
+}
+
+// Fecha y franja de entrega elegidas por el comprador. La tienda las confirma por WhatsApp.
+export interface SchedulingSettings {
+  minLeadHours: number
+  maxDaysAhead?: number
+  slots?: DeliverySlot[]
+  // Fechas AAAA-MM-DD sin atención; días de semana cerrados (0 = domingo).
+  blockedDates?: string[]
+  closedWeekdays?: number[]
+  note?: string
+}
+
+// fee null = el costo se coordina por WhatsApp.
+export interface DeliveryZone {
+  id: string
+  name: string
+  fee: number | null
+}
+
+export interface GiftingSettings {
+  // Pide nombre y teléfono de quien recibe (opcional para el comprador).
+  recipient?: boolean
+}
+
 export interface StoreSettings {
   pickupAddress?: string
   deliveryNote?: string
@@ -58,6 +102,9 @@ export interface StoreSettings {
   faq?: FaqEntry[]
   location?: GeoPoint
   mapsUrl?: string
+  scheduling?: SchedulingSettings
+  deliveryZones?: DeliveryZone[]
+  gifting?: GiftingSettings
 }
 
 export interface Highlight {
@@ -73,6 +120,7 @@ export interface Promo {
   cta?: string
   categoryId?: string
   image?: string
+  icon?: string
 }
 
 // Portada del negocio antes del catálogo. Todo opcional salvo el titular.
@@ -85,12 +133,17 @@ export interface StoreLanding {
   hours?: string
   address?: string
   heroImage?: string
+  heroIcon?: string
+  searchPlaceholder?: string
   promo?: Promo
 }
 
 export interface StoreTheme {
   primary: string
   primaryText: string
+  // Color de precios y títulos de acento (tema claro / oscuro). Opcional.
+  accent?: string
+  accentDark?: string
 }
 
 export interface BotSettings {
@@ -102,6 +155,8 @@ export interface BotSettings {
 
 export interface Store {
   slug: string
+  // Ruta corta pública: "regalos" → /regalos abre esta tienda.
+  path?: string
   name: string
   tagline: string
   demo: boolean
@@ -119,12 +174,15 @@ export interface CartLine {
   productId: string
   selections: Record<string, string>
   qty: number
+  // Campos personalizados (CustomField.id → texto).
+  fields?: Record<string, string>
 }
 
 export interface ResolvedLine {
   key: string
   product: Product
   options: { group: string; option: Option }[]
+  fields: { label: string; value: string }[]
   unitPrice: number
   qty: number
   subtotal: number
@@ -137,6 +195,12 @@ export interface Checkout {
   mode: DeliveryMode
   address: string
   note: string
+  // Solo si la tienda los activa en settings.
+  deliveryDate?: string
+  deliverySlot?: string
+  zoneId?: string
+  recipientName?: string
+  recipientPhone?: string
 }
 
 // ===== Pedidos (compartidos por catálogo, bot, microservicio y panel) =====

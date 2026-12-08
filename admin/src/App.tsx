@@ -6,10 +6,13 @@ import {
   type Order,
   type OrderChannel,
   type OrderStatus,
+  type ProFeature,
 } from '@sgard/core'
 import { LiquidBackground, useGlassLight, useGlassQuality } from '@sgard/ui'
 import { devToken, getToken, setToken, STORE_SLUG } from './lib/api'
 import { CHANNEL_META, CHANNELS, TZ_OFFSET_MINUTES } from './lib/format'
+import { trackInterest } from './lib/pro'
+import { supabase } from './lib/supabase'
 import { playChime, primeSound } from './lib/sound'
 import { useOrders, type Range } from './hooks/useOrders'
 import { Login } from './components/Login'
@@ -18,6 +21,8 @@ import { HourlyChart } from './components/HourlyChart'
 import { ChannelBar } from './components/ChannelBar'
 import { OrderBoard } from './components/OrderBoard'
 import { OrderDrawer } from './components/OrderDrawer'
+import { ProModal } from './components/ProModal'
+import { SideNav } from './components/SideNav'
 
 const store = getStore(STORE_SLUG)
 const RANGES: { id: Range; label: string; inline: string }[] = [
@@ -37,7 +42,15 @@ function initialToken(): string | null {
 export default function App() {
   useGlassQuality()
   useGlassLight()
-  const [token, setTokenState] = useState(initialToken)
+  // null = revisando la sesión de Supabase.
+  const [authed, setAuthed] = useState<boolean | null>(() => (supabase ? null : !!initialToken()))
+
+  useEffect(() => {
+    if (!supabase) return
+    supabase.auth.getSession().then(({ data }) => setAuthed(!!data.session))
+    const { data } = supabase.auth.onAuthStateChange((_event, session) => setAuthed(!!session))
+    return () => data.subscription.unsubscribe()
+  }, [])
 
   useEffect(() => primeSound(), [])
   useEffect(() => {
@@ -49,16 +62,17 @@ export default function App() {
 
   const logout = useCallback(() => {
     setToken(null)
-    setTokenState(null)
+    void supabase?.auth.signOut()
+    setAuthed(false)
   }, [])
 
   return (
     <>
       <LiquidBackground />
-      {token ? (
+      {authed === null ? null : authed ? (
         <Dashboard onLogout={logout} />
       ) : (
-        <Login storeName={store?.name ?? STORE_SLUG} onLogin={setTokenState} />
+        <Login storeName={store?.name ?? STORE_SLUG} onLogin={() => setAuthed(true)} />
       )}
     </>
   )
@@ -79,6 +93,12 @@ function Dashboard({ onLogout }: { onLogout: () => void }) {
   const [busyId, setBusyId] = useState<string | null>(null)
   const [toasts, setToasts] = useState<Toast[]>([])
   const [now, setNow] = useState(() => Date.now())
+  const [proFeature, setProFeature] = useState<ProFeature | null>(null)
+
+  const openPro = useCallback((feature: ProFeature) => {
+    trackInterest(feature, 'open')
+    setProFeature(feature)
+  }, [])
 
   useEffect(() => {
     const t = setInterval(() => setNow(Date.now()), 30_000)
@@ -136,32 +156,7 @@ function Dashboard({ onLogout }: { onLogout: () => void }) {
 
   return (
     <div className="shell">
-      <aside className="side glass glass-blur" aria-label="Secciones">
-        <div className="side-brand">
-          <span className="logo-mark" aria-hidden="true">
-            📦
-          </span>
-          <div>
-            <strong>SGARD</strong>
-            <span className="muted">Panel del negocio</span>
-          </div>
-        </div>
-        <nav className="side-nav">
-          <span className="side-item active" aria-current="page">
-            <span aria-hidden="true">🧾</span> Pedidos
-          </span>
-          <span className="side-item disabled" aria-disabled="true">
-            <span aria-hidden="true">🧰</span> Productos <em>Próximamente</em>
-          </span>
-          <span className="side-item disabled" aria-disabled="true">
-            <span aria-hidden="true">💬</span> Bot WhatsApp <em>Próximamente</em>
-          </span>
-          <span className="side-item disabled" aria-disabled="true">
-            <span aria-hidden="true">⚙️</span> Ajustes <em>Próximamente</em>
-          </span>
-        </nav>
-        {store?.demo && <p className="side-note">Demo con negocio y pedidos ficticios.</p>}
-      </aside>
+      <SideNav demo={!!store?.demo} onPro={openPro} />
 
       <main className="main">
         <header className="topbar glass glass-blur">
@@ -172,7 +167,9 @@ function Dashboard({ onLogout }: { onLogout: () => void }) {
           <div className="topbar-actions">
             <span className={`live live-${live}`} role="status">
               <span className="live-dot" aria-hidden="true" />
-              {live === 'live' ? 'En vivo' : live === 'connecting' ? 'Conectando…' : 'Reconectando…'}
+              <span className="live-text">
+                {live === 'live' ? 'En vivo' : live === 'connecting' ? 'Conectando…' : 'Reconectando…'}
+              </span>
             </span>
             <button
               type="button"
@@ -259,6 +256,8 @@ function Dashboard({ onLogout }: { onLogout: () => void }) {
           />
         </div>
       </main>
+
+      {proFeature && <ProModal feature={proFeature} onClose={() => setProFeature(null)} />}
 
       {opened && (
         <OrderDrawer order={opened} busy={busyId === opened.id} onClose={() => setOpenId(null)} onChange={advance} />

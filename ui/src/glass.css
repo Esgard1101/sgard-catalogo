@@ -3,7 +3,7 @@
 :root {
   --primary: #e8a317;
   --primary-text: #1f1a10;
-  --accent: #b4560b;
+  --accent: var(--theme-accent, #b4560b);
   --wsp: #1f9d55;
   --bg: #f6efe4;
   --text: #231d14;
@@ -38,7 +38,7 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --accent: #f5c451;
+    --accent: var(--theme-accent-dark, #f5c451);
     --bg: #0e0d0b;
     --text: #f4efe6;
     --muted: #a59d8e;

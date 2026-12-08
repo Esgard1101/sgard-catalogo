@@ -1,4 +1,5 @@
 import type { Order, OrderStatus } from '@sgard/core'
+import { supabase } from './supabase'
 
 const BASE = ((import.meta.env.VITE_ORDERS_API_URL as string | undefined) ?? 'http://localhost:8787').replace(/\/$/, '')
 export const STORE_SLUG = (import.meta.env.VITE_STORE_SLUG as string | undefined) ?? 'ferreteria-demo'
@@ -37,7 +38,14 @@ export function devToken(): string | null {
   return (import.meta.env.VITE_ADMIN_TOKEN as string | undefined) || null
 }
 
-async function request<T>(path: string, init: RequestInit = {}, token = getToken()): Promise<T> {
+// Supabase: access token de la sesión (se renueva solo). Local: token guardado en la pestaña.
+async function currentToken(): Promise<string | null> {
+  if (supabase) return (await supabase.auth.getSession()).data.session?.access_token ?? null
+  return getToken()
+}
+
+async function request<T>(path: string, init: RequestInit = {}, explicitToken?: string): Promise<T> {
+  const token = explicitToken ?? (await currentToken())
   let res: Response
   try {
     res = await fetch(`${BASE}/v1/stores/${STORE_SLUG}${path}`, {
@@ -58,7 +66,7 @@ async function request<T>(path: string, init: RequestInit = {}, token = getToken
 
 export const api = {
   listOrders: (since: number, token?: string) =>
-    request<{ orders: Order[] }>(`/orders?since=${since}&limit=200`, {}, token ?? getToken()).then((r) => r.orders),
+    request<{ orders: Order[] }>(`/orders?since=${since}&limit=200`, {}, token).then((r) => r.orders),
   updateStatus: (id: string, status: OrderStatus) =>
     request<{ order: Order }>(`/orders/${encodeURIComponent(id)}`, {
       method: 'PATCH',

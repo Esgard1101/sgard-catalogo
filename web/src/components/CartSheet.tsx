@@ -2,9 +2,13 @@ import { useState } from 'react'
 import {
   buildOrderMessage,
   buildWhatsAppUrl,
-  cartTotal,
   checkoutErrors,
+  deliveryDates,
+  formatDeliveryDate,
   formatPEN,
+  lineDetails,
+  orderTotals,
+  storeCheckoutErrors,
   MAX_QTY,
   normalizePhone,
   type CartLine,
@@ -33,7 +37,11 @@ export function CartSheet({ store, cart, lines, checkout, onCheckoutChange, onQt
   const [showErrors, setShowErrors] = useState(false)
   const [sendState, setSendState] = useState<SendState>({ status: 'idle' })
   const phone = normalizePhone(store.whatsapp)
-  const errors = checkoutErrors(checkout)
+  const errors = [...checkoutErrors(checkout), ...storeCheckoutErrors(store, cart, checkout)]
+  const { scheduling, deliveryZones, gifting } = store.settings
+  const dates = scheduling ? deliveryDates(store, cart, Date.now()) : []
+  const totals = orderTotals(store, lines, checkout)
+  const zone = deliveryZones?.find((z) => z.id === checkout.zoneId)
   const set = (patch: Partial<Checkout>) => onCheckoutChange({ ...checkout, ...patch })
 
   const send = async () => {
@@ -82,11 +90,11 @@ export function CartSheet({ store, cart, lines, checkout, onCheckoutChange, onQt
                   <Media storeSlug={store.slug} imageKey={l.product.image} icon={l.product.icon} label="" className="line-media" />
                   <div className="line-info">
                     <strong>{l.product.name}</strong>
-                    {l.options.length > 0 && (
-                      <span className="muted">
-                        {l.options.map((o) => `${o.group}: ${o.option.name}`).join(' · ')}
+                    {lineDetails(l).map((d) => (
+                      <span key={d} className="muted line-detail">
+                        {d}
                       </span>
-                    )}
+                    ))}
                     <span className="line-price">
                       {formatPEN(l.unitPrice)} / {l.product.unit}
                     </span>
@@ -108,9 +116,21 @@ export function CartSheet({ store, cart, lines, checkout, onCheckoutChange, onQt
               ))}
             </ul>
 
+            {totals.fee !== undefined && (
+              <div className="subtotals">
+                <p>
+                  <span>Productos</span>
+                  <span>{formatPEN(totals.products)}</span>
+                </p>
+                <p>
+                  <span>Envío{zone ? ` (${zone.name})` : ''}</span>
+                  <span>{totals.fee === null ? 'A coordinar' : formatPEN(totals.fee)}</span>
+                </p>
+              </div>
+            )}
             <p className="total">
-              <span>Total referencial</span>
-              <strong>{formatPEN(cartTotal(lines))}</strong>
+              <span>Total referencial{totals.fee === null ? ' + envío' : ''}</span>
+              <strong>{formatPEN(totals.total)}</strong>
             </p>
 
             <form className="checkout" onSubmit={(e) => e.preventDefault()}>
@@ -152,6 +172,20 @@ export function CartSheet({ store, cart, lines, checkout, onCheckoutChange, onQt
                 )}
               </fieldset>
 
+              {checkout.mode === 'delivery' && deliveryZones && deliveryZones.length > 0 && (
+                <label className="field">
+                  <span>Zona de entrega</span>
+                  <select value={checkout.zoneId ?? ''} onChange={(e) => set({ zoneId: e.target.value || undefined })}>
+                    <option value="">Elige tu zona…</option>
+                    {deliveryZones.map((z) => (
+                      <option key={z.id} value={z.id}>
+                        {z.name} · {z.fee === null ? 'a coordinar' : formatPEN(z.fee)}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              )}
+
               {checkout.mode === 'delivery' && (
                 <label className="field">
                   <span>Dirección</span>
@@ -162,6 +196,64 @@ export function CartSheet({ store, cart, lines, checkout, onCheckoutChange, onQt
                     maxLength={160}
                   />
                 </label>
+              )}
+
+              {scheduling && (
+                <fieldset className="field">
+                  <legend>{checkout.mode === 'delivery' ? 'Fecha de entrega' : 'Fecha de recojo'}</legend>
+                  <select
+                    value={checkout.deliveryDate ?? ''}
+                    aria-label="Fecha"
+                    onChange={(e) => set({ deliveryDate: e.target.value || undefined })}
+                  >
+                    <option value="">Elige el día…</option>
+                    {dates.map((d) => (
+                      <option key={d} value={d}>
+                        {formatDeliveryDate(d)}
+                      </option>
+                    ))}
+                  </select>
+                  {scheduling.slots && scheduling.slots.length > 0 && (
+                    <div className="chips" role="radiogroup" aria-label="Hora">
+                      {scheduling.slots.map((slot) => (
+                        <button
+                          key={slot.id}
+                          type="button"
+                          role="radio"
+                          aria-checked={checkout.deliverySlot === slot.id}
+                          className={checkout.deliverySlot === slot.id ? 'chip on' : 'chip'}
+                          onClick={() => set({ deliverySlot: slot.id })}
+                        >
+                          {slot.label}
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                  {scheduling.note && <span className="muted">{scheduling.note}</span>}
+                </fieldset>
+              )}
+
+              {gifting?.recipient && (
+                <fieldset className="field">
+                  <legend>
+                    ¿Quién recibe? <span className="muted">· opcional, si es otra persona</span>
+                  </legend>
+                  <input
+                    value={checkout.recipientName ?? ''}
+                    onChange={(e) => set({ recipientName: e.target.value })}
+                    placeholder="Nombre"
+                    aria-label="Nombre de quien recibe"
+                    maxLength={80}
+                  />
+                  <input
+                    value={checkout.recipientPhone ?? ''}
+                    onChange={(e) => set({ recipientPhone: e.target.value })}
+                    placeholder="Celular (para coordinar la entrega)"
+                    aria-label="Celular de quien recibe"
+                    inputMode="tel"
+                    maxLength={20}
+                  />
+                </fieldset>
               )}
 
               <label className="field">
@@ -193,7 +285,7 @@ export function CartSheet({ store, cart, lines, checkout, onCheckoutChange, onQt
             )}
 
             <p className="disclaimer">
-              El pedido se envía desde tu WhatsApp. La tienda confirma stock, pago y entrega.
+              El pedido se envía desde tu WhatsApp. La tienda confirma stock, pago{scheduling ? ', fecha' : ''} y entrega.
             </p>
 
             <div className="sheet-actions">

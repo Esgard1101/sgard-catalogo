@@ -1,5 +1,6 @@
 import type { Order, OrderChannel, OrderDraft, OrderLine, OrderStatus, Store } from './types'
-import { cartTotal, resolveLines } from './cart'
+import { cleanFieldValue, lineDetails, resolveLines } from './cart'
+import { checkoutDetails, feeLine, orderTotals, storeCheckoutErrors } from './checkout'
 import { formatPEN } from './money'
 import { localHour } from './time'
 import { checkoutErrors } from './whatsapp'
@@ -47,7 +48,7 @@ export function parseOrderDraft(raw: unknown): OrderDraft | null {
   const lines = r.lines
     .slice(0, MAX_ORDER_LINES + 1)
     .filter(
-      (l): l is { productId: string; selections: Record<string, unknown>; qty: number } =>
+      (l): l is { productId: string; selections: Record<string, unknown>; qty: number; fields?: unknown } =>
         typeof l === 'object' &&
         l !== null &&
         typeof (l as { productId?: unknown }).productId === 'string' &&
@@ -55,14 +56,29 @@ export function parseOrderDraft(raw: unknown): OrderDraft | null {
         typeof (l as { selections?: unknown }).selections === 'object' &&
         (l as { selections?: unknown }).selections !== null,
     )
-    .map((l) => ({
-      productId: l.productId,
-      qty: l.qty,
-      selections: Object.fromEntries(
-        Object.entries(l.selections).filter((e): e is [string, string] => typeof e[1] === 'string'),
-      ),
-    }))
+    .map((l) => {
+      const fields =
+        typeof l.fields === 'object' && l.fields !== null
+          ? Object.fromEntries(
+              Object.entries(l.fields)
+                .map(([k, v]) => [k, cleanFieldValue(v)] as const)
+                .filter(([, v]) => v),
+            )
+          : {}
+      return {
+        productId: l.productId,
+        qty: l.qty,
+        selections: Object.fromEntries(
+          Object.entries(l.selections).filter((e): e is [string, string] => typeof e[1] === 'string'),
+        ),
+        ...(Object.keys(fields).length ? { fields } : {}),
+      }
+    })
   if (lines.length !== r.lines.length) return null
+  const opt = (v: unknown, max: number) => {
+    const text = str(v).trim().slice(0, max)
+    return text || undefined
+  }
   return {
     storeSlug: r.storeSlug,
     channel: r.channel as OrderDraft['channel'],
@@ -72,17 +88,29 @@ export function parseOrderDraft(raw: unknown): OrderDraft | null {
       mode: c.mode === 'delivery' ? 'delivery' : 'pickup',
       address: str(c.address),
       note: str(c.note),
+      deliveryDate: opt(c.deliveryDate, 10),
+      deliverySlot: opt(c.deliverySlot, 40),
+      zoneId: opt(c.zoneId, 40),
+      recipientName: opt(c.recipientName, 80),
+      recipientPhone: opt(c.recipientPhone, 20),
     },
     customerPhone: typeof r.customerPhone === 'string' ? r.customerPhone.replace(/\D/g, '').slice(0, 15) : undefined,
   }
 }
 
-export type PricedDraft = { ok: true; lines: OrderLine[]; total: number } | { ok: false; errors: string[] }
+// details: fecha, destinatario y envío en texto, para guardarlos en la nota del pedido.
+export type PricedDraft =
+  | { ok: true; lines: OrderLine[]; total: number; details: string[] }
+  | { ok: false; errors: string[] }
 
 // Valida el borrador contra el catálogo vigente y congela nombres y precios.
 // El canal nunca decide precios: solo envía referencias (producto, opciones, cantidad).
-export function priceDraft(store: Store, draft: OrderDraft): PricedDraft {
+export function priceDraft(store: Store, draft: OrderDraft, now = Date.now()): PricedDraft {
   const errors = checkoutErrors(draft.checkout)
+  if (Array.isArray(draft.lines)) {
+    // El bot no tiene calendario: si no manda fecha, se coordina en el chat.
+    errors.push(...storeCheckoutErrors(store, draft.lines, draft.checkout, { now, requireSchedule: draft.channel === 'catalog' }))
+  }
   if (draft.storeSlug !== store.slug) errors.push('La tienda no coincide.')
   if (!Array.isArray(draft.lines) || draft.lines.length === 0) errors.push('El pedido está vacío.')
   else if (draft.lines.length > MAX_ORDER_LINES) errors.push('El pedido tiene demasiadas líneas.')
@@ -97,12 +125,14 @@ export function priceDraft(store: Store, draft: OrderDraft): PricedDraft {
     productId: l.product.id,
     name: l.product.name,
     unit: l.product.unit,
-    options: l.options.map((o) => `${o.group}: ${o.option.name}`),
+    options: lineDetails(l),
     unitPrice: l.unitPrice,
     qty: l.qty,
     subtotal: l.subtotal,
   }))
-  return { ok: true, lines, total: cartTotal(resolved) }
+  const fee = feeLine(store, draft.checkout)
+  const details = [...checkoutDetails(store, draft.checkout), ...(fee ? [fee] : [])]
+  return { ok: true, lines, total: orderTotals(store, resolved, draft.checkout).total, details }
 }
 
 export interface OrdersSummary {

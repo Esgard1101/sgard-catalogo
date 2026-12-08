@@ -1,5 +1,6 @@
 import type { Checkout, ResolvedLine, Store } from './types'
-import { cartTotal } from './cart'
+import { lineDetails } from './cart'
+import { checkoutDetails, feeLine, orderTotals } from './checkout'
 import { formatPEN } from './money'
 
 export function normalizePhone(raw: string): string | null {
@@ -18,21 +19,32 @@ export function buildOrderMessage(
   out.push('')
 
   lines.forEach((l, i) => {
-    const opts = l.options.map((o) => `${o.group}: ${o.option.name}`).join(', ')
-    out.push(`${i + 1}. ${l.product.name}${opts ? ` (${opts})` : ''}`)
+    const opts = l.options.map((o) => `${o.group}: ${o.option.name}`)
+    // Sin campos personalizados se mantiene el formato de una sola línea: "Producto (Grupo: opción)".
+    if (!l.fields.length && new Set(l.options.map((o) => o.group)).size === opts.length) {
+      out.push(`${i + 1}. ${l.product.name}${opts.length ? ` (${opts.join(', ')})` : ''}`)
+    } else {
+      out.push(`${i + 1}. ${l.product.name}`)
+      for (const d of lineDetails(l)) out.push(`   ${d}`)
+    }
     out.push(`   ${l.qty} ${l.product.unit} x ${formatPEN(l.unitPrice)} = ${formatPEN(l.subtotal)}`)
   })
 
-  out.push('', `Total referencial: ${formatPEN(cartTotal(lines))}`, '')
+  const totals = orderTotals(store, lines, checkout)
+  const fee = feeLine(store, checkout)
+  out.push('')
+  if (fee) out.push(`Productos: ${formatPEN(totals.products)}`, fee)
+  out.push(`Total referencial: ${formatPEN(totals.total)}${totals.fee === null ? ' + envío' : ''}`, '')
   out.push(`Nombre: ${checkout.name.trim()}`)
   if (checkout.mode === 'delivery') {
     out.push(`Entrega: Delivery a ${checkout.address.trim()}`)
   } else {
     out.push('Entrega: Recojo en tienda')
   }
+  out.push(...checkoutDetails(store, checkout))
   const note = checkout.note.trim()
   if (note) out.push(`Nota: ${note}`)
-  out.push('', 'Por favor confirmar stock, pago y entrega.')
+  out.push('', store.settings.scheduling ? 'Por favor confirmar stock, pago, fecha y entrega.' : 'Por favor confirmar stock, pago y entrega.')
 
   return out.join('\n')
 }

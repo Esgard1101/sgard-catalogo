@@ -1,0 +1,473 @@
+{
+  "slug": "regalos-demo",
+  "path": "regalos",
+  "name": "Amapola Detalles",
+  "tagline": "Flores, desayunos y regalos con entrega agendada",
+  "demo": true,
+  "currency": "PEN",
+  "whatsapp": "",
+  "theme": {
+    "primary": "#c2255c",
+    "primaryText": "#ffffff",
+    "accent": "#a61e4d",
+    "accentDark": "#f783ac"
+  },
+  "landing": {
+    "greeting": "Hola 💐 ¿A quién vas a sorprender?",
+    "headline": "Detalles que llegan el día que tú eliges",
+    "subheadline": "Elige el arreglo, escribe la dedicatoria y agenda la entrega. Te confirmamos por WhatsApp.",
+    "cta": "Elegir un detalle",
+    "heroImage": "hero",
+    "heroIcon": "💐",
+    "searchPlaceholder": "Busca: rosas, desayuno, peluche…",
+    "highlights": [
+      {
+        "icon": "🗓️",
+        "title": "Entrega agendada",
+        "text": "Eliges día y hora."
+      },
+      {
+        "icon": "✍️",
+        "title": "Con dedicatoria",
+        "text": "La escribes al pedir."
+      },
+      {
+        "icon": "🚚",
+        "title": "Delivery por zonas",
+        "text": "Ves el costo antes de enviar."
+      }
+    ],
+    "hours": "Lun a dom · 8 a. m. – 8 p. m. (ficticio)",
+    "address": "Dirección ficticia de demostración, Chiclayo",
+    "promo": {
+      "eyebrow": "Campaña de ejemplo",
+      "title": "Navidad en casa",
+      "text": "Canastas, centros de mesa y calendarios de adviento.",
+      "cta": "Ver Navidad",
+      "categoryId": "navidad",
+      "image": "promo",
+      "icon": "🎄"
+    }
+  },
+  "settings": {
+    "pickupAddress": "Dirección ficticia de demostración, Chiclayo",
+    "deliveryNote": "El costo depende de la zona. Si tu zona no aparece, elige «Otra zona» y lo coordinamos.",
+    "payments": ["Yape", "Plin", "Transferencia", "Efectivo al recoger"],
+    "scheduling": {
+      "minLeadHours": 24,
+      "maxDaysAhead": 30,
+      "slots": [
+        { "id": "manana", "label": "9:00 – 12:00" },
+        { "id": "mediodia", "label": "12:00 – 15:00" },
+        { "id": "tarde", "label": "15:00 – 19:00" }
+      ],
+      "blockedDates": ["2027-01-01"],
+      "note": "Pedidos con 1 día de anticipación; desayunos y canastas, 2 días. La tienda confirma la fecha por WhatsApp."
+    },
+    "deliveryZones": [
+      { "id": "cercado", "name": "Chiclayo cercado", "fee": 800 },
+      { "id": "jlo", "name": "José Leonardo Ortiz", "fee": 1000 },
+      { "id": "victoria", "name": "La Victoria", "fee": 1000 },
+      { "id": "pimentel", "name": "Pimentel", "fee": 1500 },
+      { "id": "lambayeque", "name": "Lambayeque", "fee": 1500 },
+      { "id": "otra", "name": "Otra zona", "fee": null }
+    ],
+    "gifting": {
+      "recipient": true
+    },
+    "faq": [
+      {
+        "id": "anticipacion",
+        "question": "¿Con cuánta anticipación debo pedir?",
+        "keywords": ["anticipacion", "dias antes", "hoy", "mismo dia", "urgente"],
+        "answer": "Con 1 día de anticipación; desayunos y canastas, con 2 días. Para el mismo día, escríbenos y vemos si hay cupo."
+      },
+      {
+        "id": "delivery",
+        "question": "¿Hacen delivery?",
+        "keywords": ["delivery", "envio", "zona", "pimentel", "lambayeque"],
+        "answer": "Sí, por zonas de Chiclayo, Pimentel y Lambayeque. El costo aparece al elegir tu zona."
+      },
+      {
+        "id": "flores",
+        "question": "¿Y si una flor no está disponible?",
+        "keywords": ["disponible", "stock", "cambio", "reemplazo"],
+        "answer": "Te avisamos antes de preparar el pedido y te proponemos un cambio de igual o mayor valor."
+      },
+      {
+        "id": "dedicatoria",
+        "question": "¿Puedo poner una dedicatoria?",
+        "keywords": ["dedicatoria", "tarjeta", "mensaje", "nombre"],
+        "answer": "Sí. Al agregar el producto escribes la dedicatoria y la imprimimos en la tarjeta."
+      },
+      {
+        "id": "pago",
+        "question": "¿Cómo pago?",
+        "keywords": ["pago", "yape", "plin", "transferencia"],
+        "answer": "Por Yape, Plin o transferencia cuando confirmamos tu pedido. Al recoger también aceptamos efectivo."
+      }
+    ]
+  },
+  "categories": [
+    { "id": "ramos", "name": "Ramos", "icon": "💐", "image": "categories/ramos" },
+    { "id": "cajas", "name": "Cajas y arreglos", "icon": "🎁", "image": "categories/cajas" },
+    { "id": "desayunos", "name": "Desayunos sorpresa", "icon": "☕", "image": "categories/desayunos" },
+    { "id": "peluches", "name": "Peluches y globos", "icon": "🧸", "image": "categories/peluches" },
+    { "id": "eternas", "name": "Rosas eternas", "icon": "🌹", "image": "categories/eternas" },
+    { "id": "navidad", "name": "Navidad", "icon": "🎄", "image": "categories/navidad" }
+  ],
+  "products": [
+    {
+      "id": "ramo-12-rosas",
+      "categoryId": "ramos",
+      "name": "Ramo de 12 rosas",
+      "unit": "ramo",
+      "price": 8900,
+      "icon": "🌹",
+      "image": "products/ramo-12-rosas",
+      "description": "Rosas frescas con follaje y papel coreano.",
+      "badge": "Favorito",
+      "featured": true,
+      "active": true,
+      "optionGroups": [
+        {
+          "id": "color",
+          "name": "Color",
+          "options": [
+            { "id": "rojas", "name": "Rojas", "priceDelta": 0 },
+            { "id": "rosadas", "name": "Rosadas", "priceDelta": 0 },
+            { "id": "blancas", "name": "Blancas", "priceDelta": 0 }
+          ]
+        },
+        {
+          "id": "extras",
+          "name": "Extras",
+          "min": 0,
+          "max": 3,
+          "options": [
+            { "id": "globo", "name": "Globo corazón", "priceDelta": 900 },
+            { "id": "chocolates", "name": "Chocolates (caja x6)", "priceDelta": 1500 },
+            { "id": "peluche", "name": "Peluche pequeño", "priceDelta": 1800 }
+          ]
+        }
+      ],
+      "customFields": [
+        { "id": "dedicatoria", "label": "Dedicatoria", "placeholder": "Ej.: Feliz aniversario, te amo", "maxLength": 120 }
+      ],
+      "tags": ["rosas", "ramo", "aniversario", "amor"]
+    },
+    {
+      "id": "ramo-girasoles",
+      "categoryId": "ramos",
+      "name": "Ramo de girasoles",
+      "unit": "ramo",
+      "price": 6500,
+      "icon": "🌻",
+      "image": "products/ramo-girasoles",
+      "description": "6 girasoles con flores de relleno.",
+      "active": true,
+      "optionGroups": [
+        {
+          "id": "extras",
+          "name": "Extras",
+          "min": 0,
+          "max": 3,
+          "options": [
+            { "id": "globo", "name": "Globo corazón", "priceDelta": 900 },
+            { "id": "chocolates", "name": "Chocolates (caja x6)", "priceDelta": 1500 },
+            { "id": "peluche", "name": "Peluche pequeño", "priceDelta": 1800 }
+          ]
+        }
+      ],
+      "customFields": [
+        { "id": "dedicatoria", "label": "Dedicatoria", "placeholder": "Ej.: ¡Felicidades por tu graduación!", "maxLength": 120 }
+      ],
+      "tags": ["girasoles", "graduacion", "amistad"]
+    },
+    {
+      "id": "ramo-tulipanes",
+      "categoryId": "ramos",
+      "name": "Ramo de 10 tulipanes",
+      "unit": "ramo",
+      "price": 12900,
+      "icon": "🌷",
+      "image": "products/ramo-tulipanes",
+      "description": "Tulipanes importados. Stock por temporada: confirmamos al recibir tu pedido.",
+      "badge": "Temporada",
+      "active": true,
+      "optionGroups": [
+        {
+          "id": "color",
+          "name": "Color",
+          "options": [
+            { "id": "rosado", "name": "Rosado", "priceDelta": 0 },
+            { "id": "blanco", "name": "Blanco", "priceDelta": 0 },
+            { "id": "mixto", "name": "Mixto", "priceDelta": 0 }
+          ]
+        }
+      ],
+      "customFields": [
+        { "id": "dedicatoria", "label": "Dedicatoria", "maxLength": 120 }
+      ],
+      "tags": ["tulipanes", "ramo"]
+    },
+    {
+      "id": "ramo-lirios",
+      "categoryId": "ramos",
+      "name": "Ramo de lirios",
+      "unit": "ramo",
+      "price": 7900,
+      "icon": "🤍",
+      "image": "products/ramo-lirios",
+      "description": "Lirios blancos con eucalipto.",
+      "active": true,
+      "customFields": [
+        { "id": "dedicatoria", "label": "Dedicatoria", "maxLength": 120 }
+      ],
+      "tags": ["lirios", "ramo"]
+    },
+    {
+      "id": "caja-corazon",
+      "categoryId": "cajas",
+      "name": "Caja corazón con rosas",
+      "unit": "caja",
+      "price": 11900,
+      "icon": "💝",
+      "image": "products/caja-corazon",
+      "description": "Caja en forma de corazón con rosas y bombones.",
+      "featured": true,
+      "active": true,
+      "optionGroups": [
+        {
+          "id": "tamano",
+          "name": "Tamaño",
+          "options": [
+            { "id": "mediana", "name": "Mediana (16 rosas)", "priceDelta": 0 },
+            { "id": "grande", "name": "Grande (30 rosas)", "priceDelta": 4000 }
+          ]
+        }
+      ],
+      "customFields": [
+        { "id": "dedicatoria", "label": "Dedicatoria", "maxLength": 120 }
+      ],
+      "tags": ["caja", "rosas", "aniversario"]
+    },
+    {
+      "id": "box-cumpleanos",
+      "categoryId": "cajas",
+      "name": "Box cumpleaños",
+      "unit": "box",
+      "price": 9900,
+      "icon": "🎂",
+      "image": "products/box-cumpleanos",
+      "description": "Mini torta, globo, snacks y tarjeta.",
+      "active": true,
+      "leadHours": 48,
+      "customFields": [
+        { "id": "nombre", "label": "Nombre del cumpleañero", "placeholder": "Ej.: Lucía", "maxLength": 30, "required": true },
+        { "id": "dedicatoria", "label": "Dedicatoria", "maxLength": 120 }
+      ],
+      "tags": ["cumpleanos", "box", "sorpresa"]
+    },
+    {
+      "id": "arreglo-condolencias",
+      "categoryId": "cajas",
+      "name": "Arreglo de condolencias",
+      "unit": "arreglo",
+      "price": 15900,
+      "icon": "🕊️",
+      "image": "products/arreglo-condolencias",
+      "description": "Arreglo de flores blancas con cinta impresa.",
+      "active": true,
+      "customFields": [
+        { "id": "cinta", "label": "Texto de la cinta", "placeholder": "Ej.: Con cariño, familia Pérez", "maxLength": 60, "required": true }
+      ],
+      "tags": ["condolencias", "funeral", "corona"]
+    },
+    {
+      "id": "desayuno-clasico",
+      "categoryId": "desayunos",
+      "name": "Desayuno sorpresa clásico",
+      "unit": "desayuno",
+      "price": 6900,
+      "icon": "🥐",
+      "image": "products/desayuno-clasico",
+      "description": "Sándwich, fruta, jugo, postre y globo en bandeja de madera.",
+      "active": true,
+      "leadHours": 48,
+      "optionGroups": [
+        {
+          "id": "bebida",
+          "name": "Bebida",
+          "options": [
+            { "id": "cafe", "name": "Café", "priceDelta": 0 },
+            { "id": "chocolate", "name": "Chocolate caliente", "priceDelta": 0 },
+            { "id": "jugo", "name": "Jugo de naranja", "priceDelta": 0 }
+          ]
+        }
+      ],
+      "customFields": [
+        { "id": "globo", "label": "Nombre en el globo", "placeholder": "Ej.: Mamá", "maxLength": 20 }
+      ],
+      "tags": ["desayuno", "sorpresa", "cumpleanos"]
+    },
+    {
+      "id": "desayuno-premium",
+      "categoryId": "desayunos",
+      "name": "Desayuno sorpresa premium",
+      "unit": "desayuno",
+      "price": 9900,
+      "icon": "☕",
+      "image": "products/desayuno-premium",
+      "description": "Clásico + mini ramo de rosas y peluche.",
+      "badge": "Más pedido",
+      "featured": true,
+      "active": true,
+      "leadHours": 48,
+      "optionGroups": [
+        {
+          "id": "bebida",
+          "name": "Bebida",
+          "options": [
+            { "id": "cafe", "name": "Café", "priceDelta": 0 },
+            { "id": "chocolate", "name": "Chocolate caliente", "priceDelta": 0 },
+            { "id": "jugo", "name": "Jugo de naranja", "priceDelta": 0 }
+          ]
+        },
+        {
+          "id": "extras",
+          "name": "Extras",
+          "min": 0,
+          "max": 2,
+          "options": [
+            { "id": "chocolates", "name": "Chocolates (caja x6)", "priceDelta": 1500 },
+            { "id": "taza", "name": "Taza con nombre", "priceDelta": 2000 }
+          ]
+        }
+      ],
+      "customFields": [
+        { "id": "globo", "label": "Nombre en el globo", "placeholder": "Ej.: Mamá", "maxLength": 20 },
+        { "id": "dedicatoria", "label": "Dedicatoria", "maxLength": 120 }
+      ],
+      "tags": ["desayuno", "sorpresa", "premium"]
+    },
+    {
+      "id": "oso-peluche",
+      "categoryId": "peluches",
+      "name": "Oso de peluche",
+      "unit": "unidad",
+      "price": 3500,
+      "icon": "🧸",
+      "image": "products/oso-peluche",
+      "description": "Oso suave con lazo.",
+      "active": true,
+      "optionGroups": [
+        {
+          "id": "tamano",
+          "name": "Tamaño",
+          "options": [
+            { "id": "30", "name": "30 cm", "priceDelta": 0 },
+            { "id": "50", "name": "50 cm", "priceDelta": 3000 },
+            { "id": "100", "name": "1 metro", "priceDelta": 9000 }
+          ]
+        }
+      ],
+      "tags": ["peluche", "oso"]
+    },
+    {
+      "id": "bouquet-globos",
+      "categoryId": "peluches",
+      "name": "Bouquet de globos",
+      "unit": "bouquet",
+      "price": 4500,
+      "icon": "🎈",
+      "image": "products/bouquet-globos",
+      "description": "5 globos con helio y globo central personalizado.",
+      "active": true,
+      "customFields": [
+        { "id": "texto", "label": "Texto en el globo central", "placeholder": "Ej.: Feliz día, Rosa", "maxLength": 30, "required": true }
+      ],
+      "tags": ["globos", "cumpleanos"]
+    },
+    {
+      "id": "rosa-eterna",
+      "categoryId": "eternas",
+      "name": "Rosa eterna en cúpula",
+      "unit": "unidad",
+      "price": 7500,
+      "icon": "🌹",
+      "image": "products/rosa-eterna",
+      "description": "Rosa preservada con luz LED. Dura años sin agua.",
+      "active": true,
+      "optionGroups": [
+        {
+          "id": "color",
+          "name": "Color",
+          "options": [
+            { "id": "roja", "name": "Roja", "priceDelta": 0 },
+            { "id": "rosada", "name": "Rosada", "priceDelta": 0 },
+            { "id": "azul", "name": "Azul", "priceDelta": 500 }
+          ]
+        }
+      ],
+      "customFields": [
+        { "id": "dedicatoria", "label": "Dedicatoria", "maxLength": 120 }
+      ],
+      "tags": ["rosa eterna", "preservada", "cupula"]
+    },
+    {
+      "id": "canasta-navidena",
+      "categoryId": "navidad",
+      "name": "Canasta navideña",
+      "unit": "canasta",
+      "price": 14900,
+      "icon": "🧺",
+      "image": "products/canasta-navidena",
+      "description": "Panetón, chocolates, vino sin alcohol y adornos.",
+      "badge": "Navidad",
+      "featured": true,
+      "active": true,
+      "leadHours": 48,
+      "customFields": [
+        { "id": "dedicatoria", "label": "Dedicatoria", "maxLength": 120 }
+      ],
+      "tags": ["canasta", "navidad", "empresa"]
+    },
+    {
+      "id": "centro-mesa",
+      "categoryId": "navidad",
+      "name": "Centro de mesa navideño",
+      "unit": "unidad",
+      "price": 8900,
+      "icon": "🕯️",
+      "image": "products/centro-mesa",
+      "description": "Flores rojas, pino y vela.",
+      "active": true,
+      "tags": ["centro de mesa", "navidad", "decoracion"]
+    },
+    {
+      "id": "calendario-adviento",
+      "categoryId": "navidad",
+      "name": "Calendario de adviento",
+      "unit": "unidad",
+      "price": 12900,
+      "icon": "📅",
+      "image": "products/calendario-adviento",
+      "description": "24 sorpresas: dulces, accesorios y cuidado personal.",
+      "badge": "Preventa",
+      "active": true,
+      "optionGroups": [
+        {
+          "id": "para",
+          "name": "Para",
+          "options": [
+            { "id": "ella", "name": "Ella", "priceDelta": 0 },
+            { "id": "el", "name": "Él", "priceDelta": 0 },
+            { "id": "ninos", "name": "Niños", "priceDelta": 0 }
+          ]
+        }
+      ],
+      "tags": ["adviento", "navidad", "calendario"]
+    }
+  ]
+}

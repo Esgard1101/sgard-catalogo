@@ -7,3 +7,4 @@ dist
 
 # Originales PNG de imágenes generadas (las JPG usadas están en public/)
 web/marca/*/generadas/
+.vercel

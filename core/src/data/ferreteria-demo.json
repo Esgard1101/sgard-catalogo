@@ -1,5 +1,6 @@
 {
   "slug": "ferreteria-demo",
+  "path": "ferreteria",
   "name": "Ferretería La Llave",
   "tagline": "Materiales, gasfitería y electricidad",
   "demo": true,
@@ -15,6 +16,8 @@
     "subheadline": "Arma tu pedido y envíalo por WhatsApp. Te confirmamos stock, precio final y entrega.",
     "cta": "Armar pedido",
     "heroImage": "hero",
+    "heroIcon": "🧰",
+    "searchPlaceholder": "Busca: tubo, cable, pintura…",
     "highlights": [
       {
         "icon": "🛒",
@@ -40,7 +43,8 @@
       "text": "Tubos, codos y llave de paso en un solo pedido.",
       "cta": "Ver gasfitería",
       "categoryId": "gasfiteria",
-      "image": "promo"
+      "image": "promo",
+      "icon": "🚰"
     }
   },
   "settings": {

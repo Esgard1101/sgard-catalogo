@@ -61,10 +61,10 @@ export class OrderService {
     const publicChannel = draft.channel === 'catalog' || (draft.channel === 'simulator' && options.allowSimulator)
     if (!options.trusted && !publicChannel) return fail(403, 'Canal no permitido.')
 
-    const priced = priceDraft(store, draft)
+    const now = this.deps.now()
+    const priced = priceDraft(store, draft, now)
     if (!priced.ok) return fail(422, 'Pedido inválido.', priced.errors)
 
-    const now = this.deps.now()
     const sequence = await this.deps.repo.nextNumber(store.slug)
     const { checkout } = draft
     const order: Order = {
@@ -77,7 +77,8 @@ export class OrderService {
       customer: { name: checkout.name.trim(), phone: options.trusted ? draft.customerPhone : undefined },
       mode: checkout.mode,
       address: checkout.mode === 'delivery' ? checkout.address.trim() : undefined,
-      note: checkout.note.trim() || undefined,
+      // Fecha, destinatario y envío van en la nota: no requieren columnas nuevas en la tabla.
+      note: [...priced.details, checkout.note.trim()].filter(Boolean).join('\n') || undefined,
       lines: priced.lines,
       total: priced.total,
       createdAt: now,
@@ -97,7 +98,7 @@ export class OrderService {
   async list(storeSlug: string, filter: ListFilter = {}): Promise<Order[]> {
     const q = filter.q?.trim().toLowerCase()
     const limit = Math.min(Math.max(filter.limit ?? 100, 1), 200)
-    const orders = await this.deps.repo.list(storeSlug)
+    const orders = await this.deps.repo.list(storeSlug, filter.since)
     return orders
       .filter((o) => !filter.status || o.status === filter.status)
       .filter((o) => !filter.channel || o.channel === filter.channel)
@@ -124,7 +125,7 @@ export class OrderService {
 
   async stats(storeSlug: string, since?: number): Promise<Stats> {
     const from = since ?? startOfLocalDay(this.deps.now(), this.deps.tzOffsetMinutes)
-    const orders = (await this.deps.repo.list(storeSlug)).filter((o) => o.createdAt >= from)
+    const orders = await this.deps.repo.list(storeSlug, from)
     return { since: from, ...summarizeOrders(orders, this.deps.tzOffsetMinutes) }
   }
 }

@@ -26,7 +26,15 @@ npm run dev
 - `src/data/stores/*.json` — una tienda por archivo. Otro rubro = otro JSON, mismo código.
 - `src/lib/cart.ts` — el carrito guarda solo referencias (producto, opciones, cantidad) en `localStorage`; precios siempre del catálogo vigente. Montos en céntimos.
 - `src/lib/whatsapp.ts` — arma el mensaje y el enlace `wa.me`.
-- `?tienda=<slug>` en la URL elige la tienda.
+- La URL elige la tienda: ruta corta `/<path>` (campo `path` del JSON), `/<slug>` o `?tienda=<slug>`. Demos: `/ferreteria` (`ferreteria-demo`, por defecto en `/`) y `/regalos` (`regalos-demo`, florería y regalos). En Vercel lo resuelve el rewrite de `web/vercel.json`.
+- Variantes por rubro: mismo código, otro JSON. Lo que cambia se activa en el JSON (spec en `../17_RUBROS_CATALOGO.md`):
+  - `optionGroups[].min/max`: grupos opcionales y de selección múltiple (extras). En el carrito se guardan como ids separados por coma.
+  - `products[].customFields`: texto del comprador (dedicatoria, texto de la cinta); `required` lo vuelve obligatorio.
+  - `products[].leadHours` y `settings.scheduling`: fecha y franja de entrega con anticipación mínima, fechas bloqueadas y días cerrados (hora de Perú).
+  - `settings.deliveryZones`: costo de envío por zona (`fee: null` = a coordinar). El mensaje separa productos, envío y total.
+  - `settings.gifting.recipient`: nombre y celular de quien recibe.
+  - `theme.accent/accentDark`, `landing.heroIcon`, `landing.searchPlaceholder`, `promo.icon`.
+- `src/lib/checkout.ts` (en `core`): fechas disponibles, zonas, totales y validación de esos ajustes. El bot todavía no pide extras, dedicatoria ni fecha: en una tienda de regalos la fecha se coordina en el chat.
 - `src/lib/images.ts` — imágenes por convención en `src/assets/img/<tienda>/<clave>.webp`. Si falta el archivo se muestra un marcador; `npm run images:manifest` genera `web/IMAGENES.md` con rutas y prompts para el agente de imágenes.
 - `src/lib/glass.ts` + `src/hooks/useGlass.ts` — estilo liquid glass adaptativo:
   - blur real (`backdrop-filter`) solo en capas fijas (cabecera, barra inferior, carrito, aviso); las tarjetas son translúcidas sobre un fondo ya difuminado, sin blur propio;

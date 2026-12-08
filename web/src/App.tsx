@@ -9,19 +9,22 @@ import {
   setQty,
   type CartLine,
   type Checkout,
+  type Product,
   type Store,
 } from '@sgard/core'
 import { LiquidBackground, useGlassLight, useGlassQuality } from '@sgard/ui'
-import { DEFAULT_STORE, getCatalog } from './lib/catalog'
+import { getCatalog, storeSlugFromUrl } from './lib/catalog'
 import { usePersistentState } from './hooks/usePersistentState'
 import { BentoHero } from './components/BentoHero'
 import { CategoryRail } from './components/CategoryRail'
 import { ProductCard } from './components/ProductCard'
 import { BottomNav } from './components/BottomNav'
 import { CartSheet } from './components/CartSheet'
+import { ProductSheet } from './components/ProductSheet'
 
 const EMPTY_CHECKOUT: Checkout = { name: '', mode: 'pickup', address: '', note: '' }
 
+// Se recuerdan los datos de quien compra; la fecha, la hora y quien recibe cambian en cada pedido.
 function parseCheckout(raw: unknown): Checkout {
   if (typeof raw !== 'object' || raw === null) return EMPTY_CHECKOUT
   const r = raw as Partial<Checkout>
@@ -30,6 +33,7 @@ function parseCheckout(raw: unknown): Checkout {
     mode: r.mode === 'delivery' ? 'delivery' : 'pickup',
     address: typeof r.address === 'string' ? r.address : '',
     note: '',
+    ...(typeof r.zoneId === 'string' ? { zoneId: r.zoneId } : {}),
   }
 }
 
@@ -57,7 +61,7 @@ export default function App() {
   useGlassLight()
 
   useEffect(() => {
-    const slug = new URLSearchParams(location.search).get('tienda') ?? DEFAULT_STORE
+    const slug = storeSlugFromUrl(location.pathname, location.search)
     getCatalog(slug).then((s) => (s ? setStore(s) : setNotFound(true)))
   }, [])
 
@@ -78,12 +82,20 @@ function Catalog({ store }: { store: Store }) {
   const [category, setCategory] = useState<string | null>(null)
   const [cartOpen, setCartOpen] = useState(false)
   const [toast, setToast] = useState<string | null>(null)
+  const [configuring, setConfiguring] = useState<Product | null>(null)
 
   useEffect(() => {
     document.title = store.demo ? `${store.name} (demo)` : store.name
     const root = document.documentElement.style
     root.setProperty('--primary', store.theme.primary)
     root.setProperty('--primary-text', store.theme.primaryText)
+    for (const [prop, value] of [
+      ['--theme-accent', store.theme.accent],
+      ['--theme-accent-dark', store.theme.accentDark],
+    ] as const) {
+      if (value) root.setProperty(prop, value)
+      else root.removeProperty(prop)
+    }
   }, [store])
 
   useEffect(() => {
@@ -129,7 +141,7 @@ function Catalog({ store }: { store: Store }) {
       {store.demo && (
         <div className="demo-banner">
           Demo con negocio y precios ficticios ·{' '}
-          <a href="https://www.instagram.com/sgard.ia/" target="_blank" rel="noopener">
+          <a href="https://www.instagram.com/sgard.ai/" target="_blank" rel="noopener">
             ¿Quieres uno para tu negocio?
           </a>
         </div>
@@ -160,7 +172,7 @@ function Catalog({ store }: { store: Store }) {
           <span aria-hidden="true">🔍</span>
           <input
             type="search"
-            placeholder="Busca: tubo, cable, pintura…"
+            placeholder={store.landing?.searchPlaceholder ?? 'Busca un producto…'}
             value={query}
             onChange={(e) => {
               setQuery(e.target.value)
@@ -194,6 +206,7 @@ function Catalog({ store }: { store: Store }) {
                   product={p}
                   variant="rail"
                   onAdd={(line) => addToCart(line, p.name)}
+                  onConfigure={setConfiguring}
                 />
               ))}
             </div>
@@ -219,6 +232,7 @@ function Catalog({ store }: { store: Store }) {
                   storeSlug={store.slug}
                   product={p}
                   onAdd={(line) => addToCart(line, p.name)}
+                  onConfigure={setConfiguring}
                 />
               ))}
             </div>
@@ -249,6 +263,15 @@ function Catalog({ store }: { store: Store }) {
         }}
         contactUrl={contactUrl}
       />
+
+      {configuring && (
+        <ProductSheet
+          storeSlug={store.slug}
+          product={configuring}
+          onAdd={(line) => addToCart(line, configuring.name)}
+          onClose={() => setConfiguring(null)}
+        />
+      )}
 
       {cartOpen && (
         <CartSheet

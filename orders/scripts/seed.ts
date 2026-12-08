@@ -2,13 +2,11 @@
 //   npm run seed -w @sgard/orders              → crea ~14 pedidos ficticios de las últimas horas
 //   npm run seed -w @sgard/orders -- --reset   → borra los pedidos guardados antes de crear
 //   npm run seed -w @sgard/orders -- --live    → con el servicio corriendo, envía un pedido nuevo cada 20 s
-import { rm } from 'node:fs/promises'
-import { join } from 'node:path'
-import { randomUUID } from 'node:crypto'
+// Usa Supabase si .env tiene SUPABASE_URL + SUPABASE_SECRET_KEY; si no, el archivo JSON local.
 import { getStore, MAX_QTY, type OrderDraft, type OrderStatus, type Product, type Store } from '@sgard/core'
+import { createBackend, newOrderId } from '../src/backend'
 import { loadConfig } from '../src/config'
 import { EventHub } from '../src/events'
-import { JsonFileOrderRepository } from '../src/repository'
 import { OrderService } from '../src/service'
 
 const STORE = 'ferreteria-demo'
@@ -67,21 +65,21 @@ function statusForAge(minutes: number, rand: () => number): OrderStatus[] {
 
 async function seed(reset: boolean) {
   const config = loadConfig()
-  const file = join(config.dataDir, 'orders.json')
-  if (reset) await rm(file, { force: true })
-  const store = getStore(STORE)
-  if (!store) throw new Error('Tienda demo no encontrada')
-
   const rand = rng(20261025)
   const end = Date.now() - 2 * 60_000
   const start = end - 10 * 3_600_000
   let clock = start
+  const backend = createBackend(config, () => clock)
+  if (reset) await backend.reset(STORE)
+  const store = getStore(STORE)
+  if (!store) throw new Error('Tienda demo no encontrada')
+
   const service = new OrderService({
-    repo: new JsonFileOrderRepository(file),
+    repo: backend.repo,
     hub: new EventHub(),
     getStore,
     now: () => clock,
-    newId: () => `ord_${randomUUID().replace(/-/g, '').slice(0, 16)}`,
+    newId: newOrderId,
     tzOffsetMinutes: config.tzOffsetMinutes,
   })
 
@@ -99,7 +97,7 @@ async function seed(reset: boolean) {
       await service.updateStatus(store.slug, created.value.id, status)
     }
   }
-  console.log(`[seed] ${times.length} pedidos ficticios guardados en ${file}`)
+  console.log(`[seed] ${times.length} pedidos ficticios guardados (${backend.mode})`)
 }
 
 async function live(everySeconds: number) {

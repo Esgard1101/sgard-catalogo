@@ -1,18 +1,21 @@
 import { useState } from 'react'
-import { defaultSelections, formatPEN, unitPrice, type CartLine, type Product } from '@sgard/core'
+import { defaultSelections, formatPEN, needsConfiguration, unitPrice, type CartLine, type Product } from '@sgard/core'
 import { Media } from './Media'
 
 interface Props {
   storeSlug: string
   product: Product
   onAdd: (line: CartLine) => void
+  // Productos con extras o texto personalizado se arman en una hoja antes de agregarlos.
+  onConfigure: (product: Product) => void
   variant?: 'grid' | 'rail'
 }
 
-export function ProductCard({ storeSlug, product, onAdd, variant = 'grid' }: Props) {
+export function ProductCard({ storeSlug, product, onAdd, onConfigure, variant = 'grid' }: Props) {
   const [selections, setSelections] = useState(() => defaultSelections(product))
   const [pulse, setPulse] = useState(0)
   const price = unitPrice(product, selections)
+  const configurable = needsConfiguration(product)
 
   return (
     <article className={`card glass card-${variant}`}>
@@ -31,7 +34,7 @@ export function ProductCard({ storeSlug, product, onAdd, variant = 'grid' }: Pro
         <h3 className="card-title">{product.name}</h3>
         {product.description && <p className="card-desc">{product.description}</p>}
 
-        {product.optionGroups?.map((g) => (
+        {!configurable && product.optionGroups?.map((g) => (
           <select
             key={g.id}
             className="card-select"
@@ -49,6 +52,7 @@ export function ProductCard({ storeSlug, product, onAdd, variant = 'grid' }: Pro
 
         <div className="card-foot">
           <p className="card-price">
+            {configurable && (product.optionGroups?.length ?? 0) > 0 && <small>desde</small>}
             {formatPEN(price)}
             <span>/ {product.unit}</span>
           </p>
@@ -56,8 +60,9 @@ export function ProductCard({ storeSlug, product, onAdd, variant = 'grid' }: Pro
             type="button"
             key={pulse}
             className={pulse ? 'add-btn pulse' : 'add-btn'}
-            aria-label={`Agregar ${product.name}`}
+            aria-label={configurable ? `Personalizar ${product.name}` : `Agregar ${product.name}`}
             onClick={() => {
+              if (configurable) return onConfigure(product)
               onAdd({ productId: product.id, selections, qty: 1 })
               setPulse((n) => n + 1)
             }}

@@ -7,8 +7,8 @@ export interface OrderRepository {
   insert(order: Order): Promise<void>
   update(order: Order): Promise<void>
   get(storeSlug: string, id: string): Promise<Order | null>
-  // Más recientes primero.
-  list(storeSlug: string): Promise<Order[]>
+  // Más recientes primero; `since` (ms) permite filtrar en la base.
+  list(storeSlug: string, since?: number): Promise<Order[]>
 }
 
 interface Snapshot {
@@ -56,10 +56,10 @@ export class InMemoryOrderRepository implements OrderRepository {
     return found ? structuredClone(found) : null
   }
 
-  async list(storeSlug: string): Promise<Order[]> {
+  async list(storeSlug: string, since = 0): Promise<Order[]> {
     const data = await this.load()
     return data.orders
-      .filter((o) => o.storeSlug === storeSlug)
+      .filter((o) => o.storeSlug === storeSlug && o.createdAt >= since)
       .sort((a, b) => b.createdAt - a.createdAt)
       .map((o) => structuredClone(o))
   }

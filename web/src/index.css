@@ -834,3 +834,112 @@
   background: color-mix(in srgb, var(--wsp) 14%, transparent);
   border: 1px solid color-mix(in srgb, var(--wsp) 40%, transparent);
 }
+
+/* ===== Opciones en chips (extras, franjas) ===== */
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--glass-border);
+  background: var(--field-bg);
+  color: var(--text);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.chip.on {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--primary-text);
+}
+
+.chip-delta {
+  font-size: 0.75rem;
+  font-weight: 500;
+  opacity: 0.85;
+}
+
+.field select {
+  width: 100%;
+  font-size: 1rem;
+  color: var(--text);
+  background: var(--field-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 14px;
+  padding: 11px 14px;
+}
+
+.field [aria-invalid='true'] {
+  border-color: var(--danger);
+}
+
+.counter {
+  justify-self: end;
+  font-size: 0.72rem;
+}
+
+.card-price small {
+  font-size: 0.66rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+/* ===== Hoja de producto ===== */
+
+.ps-media {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 22px;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  font-size: 4rem;
+}
+
+.ps-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ps-foot {
+  position: sticky;
+  bottom: calc(-24px - env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0 4px;
+  background: inherit;
+}
+
+.ps-add {
+  flex: 1;
+}
+
+.line-detail {
+  font-size: 0.8rem;
+  overflow-wrap: anywhere;
+}
+
+.subtotals {
+  display: grid;
+  gap: 4px;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.subtotals p {
+  display: flex;
+  justify-content: space-between;
+}

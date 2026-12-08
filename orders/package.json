@@ -8,12 +8,15 @@
     "start": "tsx src/main.ts",
     "seed": "tsx scripts/seed.ts",
     "test": "vitest run",
-    "typecheck": "tsc -p tsconfig.json"
+    "typecheck": "tsc -p tsconfig.json",
+    "build:vercel": "node scripts/build-vercel.mjs"
   },
   "dependencies": {
-    "@sgard/core": "*"
+    "@sgard/core": "*",
+    "@supabase/supabase-js": "^2.118.0"
   },
   "devDependencies": {
+    "esbuild": "^0.28.2",
     "tsx": "^4.23.15"
   }
 }

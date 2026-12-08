@@ -20,7 +20,7 @@ export function BentoHero({ store, onStart, onPromo }: Props) {
         <Media
           storeSlug={store.slug}
           imageKey={landing.heroImage}
-          icon="🧰"
+          icon={landing.heroIcon ?? '🛍️'}
           label={`Portada de ${store.name}`}
           className="tile-hero-media"
           eager
@@ -81,7 +81,7 @@ export function BentoHero({ store, onStart, onPromo }: Props) {
           <Media
             storeSlug={store.slug}
             imageKey={landing.promo.image}
-            icon="🚰"
+            icon={landing.promo.icon ?? '✨'}
             label={landing.promo.title}
             className="tile-promo-media"
           />
