@@ -52,7 +52,7 @@ Requiere el código en GitHub o usar la CLI (`npx vercel` desde cada carpeta).
 | `sgard-panel` | `catalogo/admin` | Vite (detectado) | `VITE_ORDERS_API_URL=https://<api>`, `VITE_STORE_SLUG`, `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`, `VITE_SALES_WHATSAPP`, `VITE_SALES_PHONE` |
 | `sgard-catalogo` | `catalogo/web` | Vite (detectado) | `VITE_ORDERS_API_URL=https://<api>`, `VITE_WHATSAPP_NUMBER` |
 
-**Rutas del catálogo:** cada tienda se abre en `/<path>` (campo `path` del JSON: `/regalos`, `/ferreteria`), en `/<slug>` o con `?tienda=<slug>`; `/` abre la tienda por defecto. `web/vercel.json` reescribe esas rutas a `index.html` (sin tocar `bot.html` ni `/assets/`); sin ese archivo Vercel respondería 404 en `/regalos`.
+**Rutas del catálogo:** cada tienda se abre en `/<path>` (campo `path` del JSON: `/regalos`, `/ferreteria`), en `/<slug>` o con `?tienda=<slug>`; `/` abre la tienda por defecto. `web/vercel.json` reescribe esas rutas a `index.html` (Vercel sirve primero los archivos que existen, como `bot.html` y `/assets/`); sin ese archivo Vercel respondería 404 en `/regalos`.
 
 `npm run build:vercel` genera `.vercel/output` (Build Output API v3): una función Node 22 que atiende todas las rutas. Probado en local con Node; el despliegue real en Vercel aún no está verificado.
 
