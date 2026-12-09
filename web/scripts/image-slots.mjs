@@ -23,6 +23,8 @@ const DEFAULT_PROMPTS = {
   categoryColors: 'colores cálidos ámbar y naranja',
   categoryBackground: 'fondo transparente o crema liso',
   productBackground: 'fondo crema cálido liso',
+  galleryView2: 'vista de detalle en primer plano (textura, costuras o acabado)',
+  galleryView3: 'vista posterior o de costado del producto completo',
 }
 
 export function loadPrompts(slug) {
@@ -66,11 +68,24 @@ export function buildSlots(slug) {
   for (const p of store.products) {
     if (!p.image) continue
     const variants = (p.optionGroups ?? []).map((g) => g.name.toLowerCase()).join(', ')
+    // Si hay grupo de color, se fija el primero para que la foto principal y la galería coincidan.
+    const color = p.optionGroups?.find((g) => g.id === 'color')?.options.find((o) => o.available !== false)?.name
+    const colorText = color ? `, en color ${color.toLowerCase()}` : ''
     add(
       p.image,
       '800x800',
       '1:1',
-      `Fotografía de catálogo e-commerce de "${p.name}"${p.description ? ` (${p.description})` : ''}, producto genérico aislado y centrado, ${t.productBackground}, luz suave de estudio, sombra suave${variants ? `, mostrar una sola variante neutra (${variants})` : ''}; ${STYLE}.`,
+      `Fotografía de catálogo e-commerce de "${p.name}"${p.description ? ` (${p.description})` : ''}, producto genérico aislado y centrado${colorText}, ${t.productBackground}, luz suave de estudio, sombra suave${variants ? `, mostrar una sola variante neutra (${variants})` : ''}; ${STYLE}.`,
+    )
+    // Galería: otras vistas del mismo producto, con el mismo fondo y la misma variante que la principal.
+    const views = [t.galleryView2, t.galleryView3]
+    ;(p.images ?? []).forEach((key, i) =>
+      add(
+        key,
+        '800x800',
+        '1:1',
+        `Segunda fotografía de catálogo del mismo producto "${p.name}"${p.description ? ` (${p.description})` : ''}: ${views[i] ?? views[0]}${colorText}. Misma variante, mismo color, mismo fondo (${t.productBackground}) y misma luz que la foto principal; ${STYLE}.`,
+      ),
     )
   }
   return { store, slots }

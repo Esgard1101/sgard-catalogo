@@ -943,3 +943,123 @@
   display: flex;
   justify-content: space-between;
 }
+
+/* ===== Ropa: agotados, galería y guía de tallas ===== */
+
+.chip.out {
+  text-decoration: line-through;
+  opacity: 0.55;
+}
+
+.chip.out.on {
+  opacity: 0.8;
+}
+
+.chip:disabled {
+  cursor: not-allowed;
+}
+
+.badge-out {
+  background: var(--muted);
+}
+
+.add-btn:disabled {
+  opacity: 0.35;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.sold-out-note {
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--danger);
+}
+
+.ps-gallery {
+  display: grid;
+  gap: 8px;
+}
+
+.ps-gallery-track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  border-radius: 22px;
+}
+
+.ps-gallery-track::-webkit-scrollbar {
+  display: none;
+}
+
+.ps-slide {
+  flex: 0 0 100%;
+  scroll-snap-align: center;
+  aspect-ratio: 1 / 1;
+  max-height: 46vh;
+}
+
+.ps-dots {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--muted);
+  opacity: 0.4;
+  cursor: pointer;
+}
+
+.dot.on {
+  background: var(--primary);
+  opacity: 1;
+}
+
+.size-guide {
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  padding: 10px 14px;
+  background: var(--field-bg);
+}
+
+.size-guide summary {
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.size-guide-scroll {
+  overflow-x: auto;
+  margin-top: 10px;
+}
+
+.size-guide table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+  text-align: center;
+}
+
+.size-guide th,
+.size-guide td {
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--glass-border);
+  white-space: nowrap;
+}
+
+.size-guide thead th {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.size-guide p {
+  margin: 8px 0 0;
+  font-size: 0.75rem;
+}

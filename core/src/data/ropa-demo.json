@@ -1,0 +1,1201 @@
+{
+  "slug": "ropa-demo",
+  "path": "ropa",
+  "name": "Alma Lila Boutique",
+  "tagline": "Moda mujer con talla y color a tu medida",
+  "demo": true,
+  "currency": "PEN",
+  "whatsapp": "",
+  "theme": {
+    "primary": "#7b2cbf",
+    "primaryText": "#ffffff",
+    "accent": "#5a189a",
+    "accentDark": "#c77dff"
+  },
+  "landing": {
+    "greeting": "Hola ✨ ¿Qué te pruebas hoy?",
+    "headline": "Elige talla y color, y pide por WhatsApp",
+    "subheadline": "Nuevos ingresos cada semana. Revisa la guía de tallas antes de pedir; te confirmamos stock por WhatsApp.",
+    "cta": "Ver prendas",
+    "heroImage": "hero",
+    "heroIcon": "👗",
+    "searchPlaceholder": "Busca: vestido, jean, sandalias…",
+    "highlights": [
+      {
+        "icon": "📏",
+        "title": "Guía de tallas",
+        "text": "Medidas en cada prenda."
+      },
+      {
+        "icon": "🎨",
+        "title": "Talla y color",
+        "text": "Ves qué está agotado."
+      },
+      {
+        "icon": "📦",
+        "title": "Envíos a todo el Perú",
+        "text": "Chiclayo por zonas; provincias por agencia."
+      }
+    ],
+    "hours": "Lun a sáb · 10 a. m. – 8 p. m. (ficticio)",
+    "address": "Dirección ficticia de demostración, Chiclayo",
+    "promo": {
+      "eyebrow": "Campaña de ejemplo",
+      "title": "Fiestas de fin de año",
+      "text": "Vestidos y conjuntos para Navidad y Año Nuevo.",
+      "cta": "Ver vestidos",
+      "categoryId": "vestidos",
+      "image": "promo",
+      "icon": "🥂"
+    }
+  },
+  "sizeGuides": [
+    {
+      "id": "ropa",
+      "name": "Guía de tallas · ropa",
+      "columns": [
+        "Talla",
+        "Busto (cm)",
+        "Cintura (cm)",
+        "Cadera (cm)"
+      ],
+      "rows": [
+        [
+          "S",
+          "84–88",
+          "66–70",
+          "90–94"
+        ],
+        [
+          "M",
+          "88–92",
+          "70–74",
+          "94–98"
+        ],
+        [
+          "L",
+          "92–98",
+          "74–80",
+          "98–104"
+        ],
+        [
+          "XL",
+          "98–104",
+          "80–86",
+          "104–110"
+        ]
+      ],
+      "note": "Medidas referenciales de la demo. Compara con una prenda que te quede bien."
+    },
+    {
+      "id": "jeans",
+      "name": "Guía de tallas · jeans",
+      "columns": [
+        "Talla",
+        "Cintura (cm)",
+        "Cadera (cm)"
+      ],
+      "rows": [
+        [
+          "26",
+          "66",
+          "92"
+        ],
+        [
+          "28",
+          "71",
+          "97"
+        ],
+        [
+          "30",
+          "76",
+          "102"
+        ],
+        [
+          "32",
+          "81",
+          "107"
+        ]
+      ],
+      "note": "Medidas referenciales de la demo, tomadas con la prenda plana."
+    },
+    {
+      "id": "calzado",
+      "name": "Guía de tallas · calzado",
+      "columns": [
+        "Talla",
+        "Largo del pie (cm)"
+      ],
+      "rows": [
+        [
+          "35",
+          "22.5"
+        ],
+        [
+          "36",
+          "23"
+        ],
+        [
+          "37",
+          "23.5"
+        ],
+        [
+          "38",
+          "24.5"
+        ],
+        [
+          "39",
+          "25"
+        ],
+        [
+          "40",
+          "25.5"
+        ]
+      ],
+      "note": "Mide tu pie de talón a punta. Si estás entre dos tallas, elige la mayor."
+    }
+  ],
+  "settings": {
+    "pickupAddress": "Dirección ficticia de demostración, Chiclayo",
+    "deliveryNote": "En Chiclayo el costo depende de la zona. A provincias enviamos por agencia; el costo se coordina por WhatsApp.",
+    "payments": [
+      "Yape",
+      "Plin",
+      "Transferencia",
+      "Efectivo al recoger"
+    ],
+    "deliveryZones": [
+      {
+        "id": "cercado",
+        "name": "Chiclayo cercado",
+        "fee": 700
+      },
+      {
+        "id": "jlo",
+        "name": "José Leonardo Ortiz",
+        "fee": 900
+      },
+      {
+        "id": "victoria",
+        "name": "La Victoria",
+        "fee": 900
+      },
+      {
+        "id": "pimentel",
+        "name": "Pimentel",
+        "fee": 1200
+      },
+      {
+        "id": "provincias",
+        "name": "Provincias (envío por agencia)",
+        "fee": null
+      }
+    ],
+    "faq": [
+      {
+        "id": "tallas",
+        "question": "¿Cómo sé mi talla?",
+        "keywords": [
+          "talla",
+          "medidas",
+          "guia",
+          "me queda",
+          "busto",
+          "cintura"
+        ],
+        "answer": "Cada prenda tiene su guía de tallas en la ficha. Si estás entre dos tallas, escríbenos y te ayudamos."
+      },
+      {
+        "id": "stock",
+        "question": "¿Lo que veo está disponible?",
+        "keywords": [
+          "stock",
+          "disponible",
+          "hay",
+          "agotado"
+        ],
+        "answer": "Las combinaciones agotadas aparecen tachadas. El stock final te lo confirmamos por WhatsApp al recibir tu pedido."
+      },
+      {
+        "id": "cambios",
+        "question": "¿Puedo cambiar una prenda?",
+        "keywords": [
+          "cambio",
+          "cambiar",
+          "devolucion",
+          "no me queda"
+        ],
+        "answer": "Aceptamos cambios de talla dentro de 7 días con la prenda sin uso y con etiqueta (política de ejemplo)."
+      },
+      {
+        "id": "provincias",
+        "question": "¿Envían a provincias?",
+        "keywords": [
+          "provincia",
+          "envio",
+          "agencia",
+          "lima",
+          "trujillo",
+          "piura"
+        ],
+        "answer": "Sí, por agencia. El costo depende del destino y lo coordinamos por WhatsApp."
+      },
+      {
+        "id": "pago",
+        "question": "¿Cómo pago?",
+        "keywords": [
+          "pago",
+          "yape",
+          "plin",
+          "transferencia",
+          "efectivo"
+        ],
+        "answer": "Yape, Plin, transferencia o efectivo al recoger. Te enviamos los datos al confirmar el pedido."
+      }
+    ]
+  },
+  "categories": [
+    {
+      "id": "vestidos",
+      "name": "Vestidos",
+      "icon": "👗",
+      "image": "categories/vestidos",
+      "sizeGuide": "ropa"
+    },
+    {
+      "id": "blusas",
+      "name": "Blusas y tops",
+      "icon": "👚",
+      "image": "categories/blusas",
+      "sizeGuide": "ropa"
+    },
+    {
+      "id": "pantalones",
+      "name": "Pantalones y faldas",
+      "icon": "👖",
+      "image": "categories/pantalones",
+      "sizeGuide": "ropa"
+    },
+    {
+      "id": "conjuntos",
+      "name": "Conjuntos",
+      "icon": "🧥",
+      "image": "categories/conjuntos",
+      "sizeGuide": "ropa"
+    },
+    {
+      "id": "accesorios",
+      "name": "Accesorios",
+      "icon": "👜",
+      "image": "categories/accesorios"
+    },
+    {
+      "id": "calzado",
+      "name": "Calzado",
+      "icon": "👡",
+      "image": "categories/calzado",
+      "sizeGuide": "calzado"
+    }
+  ],
+  "products": [
+    {
+      "id": "vestido-luna",
+      "categoryId": "vestidos",
+      "name": "Vestido Luna",
+      "unit": "prenda",
+      "price": 8900,
+      "icon": "👗",
+      "image": "products/vestido-luna",
+      "description": "Vestido midi satinado con tiras regulables.",
+      "active": true,
+      "optionGroups": [
+        {
+          "id": "talla",
+          "name": "Talla",
+          "options": [
+            {
+              "id": "s",
+              "name": "S",
+              "priceDelta": 0
+            },
+            {
+              "id": "m",
+              "name": "M",
+              "priceDelta": 0
+            },
+            {
+              "id": "l",
+              "name": "L",
+              "priceDelta": 0
+            },
+            {
+              "id": "xl",
+              "name": "XL",
+              "priceDelta": 0
+            }
+          ]
+        },
+        {
+          "id": "color",
+          "name": "Color",
+          "options": [
+            {
+              "id": "vino",
+              "name": "Vino",
+              "priceDelta": 0
+            },
+            {
+              "id": "negro",
+              "name": "Negro",
+              "priceDelta": 0
+            },
+            {
+              "id": "esmeralda",
+              "name": "Esmeralda",
+              "priceDelta": 0
+            }
+          ]
+        }
+      ],
+      "tags": [
+        "vestido",
+        "satinado",
+        "fiesta",
+        "midi"
+      ],
+      "images": [
+        "products/vestido-luna-2",
+        "products/vestido-luna-3"
+      ],
+      "soldOut": [
+        {
+          "talla": "xl",
+          "color": "esmeralda"
+        }
+      ],
+      "badge": "Nuevo",
+      "featured": true
+    },
+    {
+      "id": "vestido-floral",
+      "categoryId": "vestidos",
+      "name": "Vestido floral de verano",
+      "unit": "prenda",
+      "price": 6900,
+      "icon": "🌸",
+      "image": "products/vestido-floral",
+      "description": "Vestido corto de gasa con estampado floral.",
+      "active": true,
+      "optionGroups": [
+        {
+          "id": "talla",
+          "name": "Talla",
+          "options": [
+            {
+              "id": "s",
+              "name": "S",
+              "priceDelta": 0
+            },
+            {
+              "id": "m",
+              "name": "M",
+              "priceDelta": 0
+            },
+            {
+              "id": "l",
+              "name": "L",
+              "priceDelta": 0
+            }
+          ]
+        },
+        {
+          "id": "color",
+          "name": "Color",
+          "options": [
+            {
+              "id": "celeste",
+              "name": "Celeste",
+              "priceDelta": 0
+            },
+            {
+              "id": "rosa",
+              "name": "Rosa",
+              "priceDelta": 0
+            }
+          ]
+        }
+      ],
+      "tags": [
+        "vestido",
+        "floral",
+        "verano",
+        "playa"
+      ],
+      "images": [
+        "products/vestido-floral-2"
+      ]
+    },
+    {
+      "id": "vestido-fiesta",
+      "categoryId": "vestidos",
+      "name": "Vestido de lentejuelas",
+      "unit": "prenda",
+      "price": 14900,
+      "icon": "✨",
+      "image": "products/vestido-fiesta",
+      "description": "Vestido corto de lentejuelas para fiestas de fin de año.",
+      "active": true,
+      "optionGroups": [
+        {
+          "id": "talla",
+          "name": "Talla",
+          "options": [
+            {
+              "id": "s",
+              "name": "S",
+              "priceDelta": 0,
+              "available": false
+            },
+            {
+              "id": "m",
+              "name": "M",
+              "priceDelta": 0
+            },
+            {
+              "id": "l",
+              "name": "L",
+              "priceDelta": 0
+            }
+          ]
+        },
+        {
+          "id": "color",
+          "name": "Color",
+          "options": [
+            {
+              "id": "dorado",
+              "name": "Dorado",
+              "priceDelta": 0
+            },
+            {
+              "id": "plateado",
+              "name": "Plateado",
+              "priceDelta": 0
+            }
+          ]
+        }
+      ],
+      "tags": [
+        "vestido",
+        "fiesta",
+        "año nuevo",
+        "lentejuelas"
+      ],
+      "badge": "Fiestas",
+      "featured": true
+    },
+    {
+      "id": "blusa-lino",
+      "categoryId": "blusas",
+      "name": "Blusa de lino",
+      "unit": "prenda",
+      "price": 5900,
+      "icon": "👚",
+      "image": "products/blusa-lino",
+      "description": "Blusa manga corta de lino con botones.",
+      "active": true,
+      "optionGroups": [
+        {
+          "id": "talla",
+          "name": "Talla",
+          "options": [
+            {
+              "id": "s",
+              "name": "S",
+              "priceDelta": 0
+            },
+            {
+              "id": "m",
+              "name": "M",
+              "priceDelta": 0
+            },
+            {
+              "id": "l",
+              "name": "L",
+              "priceDelta": 0
+            },
+            {
+              "id": "xl",
+              "name": "XL",
+              "priceDelta": 0
+            }
+          ]
+        },
+        {
+          "id": "color",
+          "name": "Color",
+          "options": [
+            {
+              "id": "blanco",
+              "name": "Blanco",
+              "priceDelta": 0
+            },
+            {
+              "id": "beige",
+              "name": "Beige",
+              "priceDelta": 0
+            },
+            {
+              "id": "terracota",
+              "name": "Terracota",
+              "priceDelta": 0
+            }
+          ]
+        }
+      ],
+      "tags": [
+        "blusa",
+        "lino",
+        "oficina"
+      ]
+    },
+    {
+      "id": "top-crochet",
+      "categoryId": "blusas",
+      "name": "Top tejido crochet",
+      "unit": "prenda",
+      "price": 4500,
+      "icon": "🧶",
+      "image": "products/top-crochet",
+      "description": "Top tejido a mano, ideal para el verano.",
+      "active": true,
+      "optionGroups": [
+        {
+          "id": "talla",
+          "name": "Talla",
+          "options": [
+            {
+              "id": "s",
+              "name": "S",
+              "priceDelta": 0
+            },
+            {
+              "id": "m",
+              "name": "M",
+              "priceDelta": 0
+            },
+            {
+              "id": "l",
+              "name": "L",
+              "priceDelta": 0
+            }
+          ]
+        },
+        {
+          "id": "color",
+          "name": "Color",
+          "options": [
+            {
+              "id": "crema",
+              "name": "Crema",
+              "priceDelta": 0
+            },
+            {
+              "id": "lila",
+              "name": "Lila",
+              "priceDelta": 0
+            }
+          ]
+        }
+      ],
+      "tags": [
+        "top",
+        "crochet",
+        "tejido",
+        "verano"
+      ],
+      "soldOut": [
+        {
+          "talla": "l",
+          "color": "lila"
+        }
+      ]
+    },
+    {
+      "id": "camisa-rayas",
+      "categoryId": "blusas",
+      "name": "Camisa oversize a rayas",
+      "unit": "prenda",
+      "price": 6500,
+      "icon": "👔",
+      "image": "products/camisa-rayas",
+      "description": "Camisa holgada de algodón a rayas.",
+      "active": true,
+      "optionGroups": [
+        {
+          "id": "talla",
+          "name": "Talla",
+          "options": [
+            {
+              "id": "s",
+              "name": "S",
+              "priceDelta": 0
+            },
+            {
+              "id": "m",
+              "name": "M",
+              "priceDelta": 0
+            },
+            {
+              "id": "l",
+              "name": "L",
+              "priceDelta": 0
+            }
+          ]
+        },
+        {
+          "id": "color",
+          "name": "Color",
+          "options": [
+            {
+              "id": "azul",
+              "name": "Azul",
+              "priceDelta": 0
+            },
+            {
+              "id": "verde",
+              "name": "Verde",
+              "priceDelta": 0
+            }
+          ]
+        }
+      ],
+      "tags": [
+        "camisa",
+        "oversize",
+        "rayas"
+      ]
+    },
+    {
+      "id": "jean-mom",
+      "categoryId": "pantalones",
+      "name": "Jean mom fit",
+      "unit": "prenda",
+      "price": 7900,
+      "icon": "👖",
+      "image": "products/jean-mom",
+      "description": "Jean de tiro alto y pierna recta.",
+      "active": true,
+      "optionGroups": [
+        {
+          "id": "talla",
+          "name": "Talla",
+          "options": [
+            {
+              "id": "26",
+              "name": "26",
+              "priceDelta": 0
+            },
+            {
+              "id": "28",
+              "name": "28",
+              "priceDelta": 0
+            },
+            {
+              "id": "30",
+              "name": "30",
+              "priceDelta": 0
+            },
+            {
+              "id": "32",
+              "name": "32",
+              "priceDelta": 0
+            }
+          ]
+        },
+        {
+          "id": "color",
+          "name": "Color",
+          "options": [
+            {
+              "id": "azul-clasico",
+              "name": "Azul clásico",
+              "priceDelta": 0
+            },
+            {
+              "id": "celeste",
+              "name": "Celeste",
+              "priceDelta": 0
+            }
+          ]
+        }
+      ],
+      "tags": [
+        "jean",
+        "pantalon",
+        "mom fit"
+      ],
+      "sizeGuide": "jeans",
+      "badge": "Más vendido",
+      "featured": true
+    },
+    {
+      "id": "pantalon-palazzo",
+      "categoryId": "pantalones",
+      "name": "Pantalón palazzo",
+      "unit": "prenda",
+      "price": 6900,
+      "icon": "👖",
+      "image": "products/pantalon-palazzo",
+      "description": "Pantalón ancho de tela fluida con pretina elástica.",
+      "active": true,
+      "optionGroups": [
+        {
+          "id": "talla",
+          "name": "Talla",
+          "options": [
+            {
+              "id": "s",
+              "name": "S",
+              "priceDelta": 0
+            },
+            {
+              "id": "m",
+              "name": "M",
+              "priceDelta": 0
+            },
+            {
+              "id": "l",
+              "name": "L",
+              "priceDelta": 0
+            }
+          ]
+        },
+        {
+          "id": "color",
+          "name": "Color",
+          "options": [
+            {
+              "id": "negro",
+              "name": "Negro",
+              "priceDelta": 0
+            },
+            {
+              "id": "beige",
+              "name": "Beige",
+              "priceDelta": 0
+            }
+          ]
+        }
+      ],
+      "tags": [
+        "pantalon",
+        "palazzo",
+        "oficina"
+      ],
+      "images": [
+        "products/pantalon-palazzo-2"
+      ]
+    },
+    {
+      "id": "falda-plisada",
+      "categoryId": "pantalones",
+      "name": "Falda midi plisada",
+      "unit": "prenda",
+      "price": 5900,
+      "icon": "👗",
+      "image": "products/falda-plisada",
+      "description": "Falda plisada con cintura elástica.",
+      "active": true,
+      "optionGroups": [
+        {
+          "id": "talla",
+          "name": "Talla",
+          "options": [
+            {
+              "id": "s",
+              "name": "S",
+              "priceDelta": 0
+            },
+            {
+              "id": "m",
+              "name": "M",
+              "priceDelta": 0
+            },
+            {
+              "id": "l",
+              "name": "L",
+              "priceDelta": 0
+            }
+          ]
+        },
+        {
+          "id": "color",
+          "name": "Color",
+          "options": [
+            {
+              "id": "rosa-palo",
+              "name": "Rosa palo",
+              "priceDelta": 0
+            },
+            {
+              "id": "negro",
+              "name": "Negro",
+              "priceDelta": 0
+            },
+            {
+              "id": "verde-oliva",
+              "name": "Verde oliva",
+              "priceDelta": 0
+            }
+          ]
+        }
+      ],
+      "tags": [
+        "falda",
+        "plisada",
+        "midi"
+      ]
+    },
+    {
+      "id": "conjunto-lino",
+      "categoryId": "conjuntos",
+      "name": "Conjunto de lino",
+      "unit": "conjunto",
+      "price": 11900,
+      "icon": "🌾",
+      "image": "products/conjunto-lino",
+      "description": "Blusa y short de lino a juego.",
+      "active": true,
+      "optionGroups": [
+        {
+          "id": "talla",
+          "name": "Talla",
+          "options": [
+            {
+              "id": "s",
+              "name": "S",
+              "priceDelta": 0
+            },
+            {
+              "id": "m",
+              "name": "M",
+              "priceDelta": 0
+            },
+            {
+              "id": "l",
+              "name": "L",
+              "priceDelta": 0
+            }
+          ]
+        },
+        {
+          "id": "color",
+          "name": "Color",
+          "options": [
+            {
+              "id": "arena",
+              "name": "Arena",
+              "priceDelta": 0
+            },
+            {
+              "id": "blanco",
+              "name": "Blanco",
+              "priceDelta": 0
+            }
+          ]
+        }
+      ],
+      "tags": [
+        "conjunto",
+        "lino",
+        "verano",
+        "short"
+      ],
+      "images": [
+        "products/conjunto-lino-2"
+      ],
+      "featured": true
+    },
+    {
+      "id": "conjunto-deportivo",
+      "categoryId": "conjuntos",
+      "name": "Conjunto deportivo",
+      "unit": "conjunto",
+      "price": 9900,
+      "icon": "🏃‍♀️",
+      "image": "products/conjunto-deportivo",
+      "description": "Top y legging de tela suplex.",
+      "active": true,
+      "optionGroups": [
+        {
+          "id": "talla",
+          "name": "Talla",
+          "options": [
+            {
+              "id": "s",
+              "name": "S",
+              "priceDelta": 0
+            },
+            {
+              "id": "m",
+              "name": "M",
+              "priceDelta": 0
+            },
+            {
+              "id": "l",
+              "name": "L",
+              "priceDelta": 0
+            },
+            {
+              "id": "xl",
+              "name": "XL",
+              "priceDelta": 0
+            }
+          ]
+        },
+        {
+          "id": "color",
+          "name": "Color",
+          "options": [
+            {
+              "id": "negro",
+              "name": "Negro",
+              "priceDelta": 0
+            },
+            {
+              "id": "lila",
+              "name": "Lila",
+              "priceDelta": 0
+            },
+            {
+              "id": "gris",
+              "name": "Gris",
+              "priceDelta": 0
+            }
+          ]
+        }
+      ],
+      "tags": [
+        "deportivo",
+        "legging",
+        "gym",
+        "suplex"
+      ]
+    },
+    {
+      "id": "cartera-paja",
+      "categoryId": "accesorios",
+      "name": "Cartera de paja tejida",
+      "unit": "unidad",
+      "price": 5500,
+      "icon": "👜",
+      "image": "products/cartera-paja",
+      "description": "Cartera de hombro tejida con forro interior.",
+      "active": true,
+      "optionGroups": [
+        {
+          "id": "color",
+          "name": "Color",
+          "options": [
+            {
+              "id": "natural",
+              "name": "Natural",
+              "priceDelta": 0
+            },
+            {
+              "id": "negro",
+              "name": "Negro",
+              "priceDelta": 0
+            }
+          ]
+        }
+      ],
+      "tags": [
+        "cartera",
+        "bolso",
+        "paja",
+        "playa"
+      ]
+    },
+    {
+      "id": "aretes-dorados",
+      "categoryId": "accesorios",
+      "name": "Aretes dorados",
+      "unit": "par",
+      "price": 2500,
+      "icon": "💫",
+      "image": "products/aretes-dorados",
+      "description": "Aretes de acero dorado, hipoalergénicos.",
+      "active": true,
+      "optionGroups": [
+        {
+          "id": "modelo",
+          "name": "Modelo",
+          "options": [
+            {
+              "id": "argolla",
+              "name": "Argolla",
+              "priceDelta": 0
+            },
+            {
+              "id": "gota",
+              "name": "Gota",
+              "priceDelta": 0
+            },
+            {
+              "id": "perla",
+              "name": "Perla",
+              "priceDelta": 0
+            }
+          ]
+        }
+      ],
+      "tags": [
+        "aretes",
+        "accesorios",
+        "dorado"
+      ]
+    },
+    {
+      "id": "sandalia-plataforma",
+      "categoryId": "calzado",
+      "name": "Sandalias de plataforma",
+      "unit": "par",
+      "price": 8900,
+      "icon": "👡",
+      "image": "products/sandalia-plataforma",
+      "description": "Sandalias con plataforma de yute y tiras de cuero sintético.",
+      "active": true,
+      "optionGroups": [
+        {
+          "id": "talla",
+          "name": "Talla",
+          "options": [
+            {
+              "id": "35",
+              "name": "35",
+              "priceDelta": 0
+            },
+            {
+              "id": "36",
+              "name": "36",
+              "priceDelta": 0
+            },
+            {
+              "id": "37",
+              "name": "37",
+              "priceDelta": 0
+            },
+            {
+              "id": "38",
+              "name": "38",
+              "priceDelta": 0
+            },
+            {
+              "id": "39",
+              "name": "39",
+              "priceDelta": 0
+            },
+            {
+              "id": "40",
+              "name": "40",
+              "priceDelta": 0
+            }
+          ]
+        },
+        {
+          "id": "color",
+          "name": "Color",
+          "options": [
+            {
+              "id": "camel",
+              "name": "Camel",
+              "priceDelta": 0
+            },
+            {
+              "id": "negro",
+              "name": "Negro",
+              "priceDelta": 0
+            }
+          ]
+        }
+      ],
+      "tags": [
+        "sandalias",
+        "plataforma",
+        "verano",
+        "calzado"
+      ],
+      "images": [
+        "products/sandalia-plataforma-2"
+      ],
+      "soldOut": [
+        {
+          "talla": "35",
+          "color": "negro"
+        },
+        {
+          "talla": "40",
+          "color": "negro"
+        }
+      ]
+    },
+    {
+      "id": "zapatillas-blancas",
+      "categoryId": "calzado",
+      "name": "Zapatillas urbanas blancas",
+      "unit": "par",
+      "price": 9900,
+      "icon": "👟",
+      "image": "products/zapatillas-blancas",
+      "description": "Zapatillas de cuero sintético con suela de goma.",
+      "active": true,
+      "optionGroups": [
+        {
+          "id": "talla",
+          "name": "Talla",
+          "options": [
+            {
+              "id": "35",
+              "name": "35",
+              "priceDelta": 0
+            },
+            {
+              "id": "36",
+              "name": "36",
+              "priceDelta": 0
+            },
+            {
+              "id": "37",
+              "name": "37",
+              "priceDelta": 0
+            },
+            {
+              "id": "38",
+              "name": "38",
+              "priceDelta": 0
+            },
+            {
+              "id": "39",
+              "name": "39",
+              "priceDelta": 0
+            },
+            {
+              "id": "40",
+              "name": "40",
+              "priceDelta": 0,
+              "available": false
+            }
+          ]
+        }
+      ],
+      "tags": [
+        "zapatillas",
+        "blancas",
+        "urbanas",
+        "calzado"
+      ]
+    }
+  ]
+}

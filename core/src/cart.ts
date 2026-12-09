@@ -1,4 +1,4 @@
-import type { CartLine, CustomField, Option, OptionGroup, Product, ResolvedLine, Store } from './types'
+import type { CartLine, CustomField, Option, OptionGroup, Product, ResolvedLine, SizeGuide, Store } from './types'
 
 export const MAX_QTY = 999
 export const FIELD_MAX_LENGTH = 120
@@ -52,8 +52,71 @@ export function toggleOption(g: OptionGroup, value: string | undefined, optionId
   return normalizedSelection(g, [...ids, optionId].join(','))
 }
 
-export function needsConfiguration(product: Product): boolean {
-  return (product.customFields?.length ?? 0) > 0 || (product.optionGroups ?? []).some(isMultiGroup)
+// ===== Disponibilidad (agotados marcados a mano) =====
+
+// La selección elige una opción agotada o coincide con una combinación agotada.
+export function isSoldOut(product: Product, selections: Record<string, string>): boolean {
+  for (const g of product.optionGroups ?? []) {
+    const ids = parseSelection(selections[g.id])
+    if (g.options.some((o) => o.available === false && ids.includes(o.id))) return true
+  }
+  return (product.soldOut ?? []).some((combo) => {
+    const keys = Object.keys(combo)
+    return keys.length > 0 && keys.every((k) => parseSelection(selections[k]).includes(combo[k]))
+  })
+}
+
+const MAX_COMBINATIONS = 500
+
+// Combinaciones de los grupos de selección única obligatoria (talla × color), en el orden del catálogo.
+// Los grupos múltiples u opcionales se dejan vacíos. Se corta en MAX_COMBINATIONS.
+function singleCombinations(product: Product): Record<string, string>[] {
+  let combos: Record<string, string>[] = [{}]
+  for (const g of product.optionGroups ?? []) {
+    const { min, max } = groupBounds(g)
+    if (min !== 1 || max !== 1) continue
+    const next: Record<string, string>[] = []
+    for (const c of combos) for (const o of g.options) if (next.length < MAX_COMBINATIONS) next.push({ ...c, [g.id]: o.id })
+    combos = next
+  }
+  return combos
+}
+
+// Ninguna combinación está disponible: la tarjeta muestra "Agotado".
+export function isProductSoldOut(product: Product): boolean {
+  return singleCombinations(product).every((c) => isSoldOut(product, c))
+}
+
+// Opción de un grupo único que no se puede pedir con el resto de la selección actual.
+export function isOptionSoldOut(
+  product: Product,
+  selections: Record<string, string>,
+  groupId: string,
+  optionId: string,
+): boolean {
+  return isSoldOut(product, { ...selections, [groupId]: optionId })
+}
+
+function hasAvailability(product: Product): boolean {
+  return (product.soldOut?.length ?? 0) > 0 || (product.optionGroups ?? []).some((g) => g.options.some((o) => o.available === false))
+}
+
+// ===== Guía de tallas =====
+
+export function sizeGuideFor(store: Pick<Store, 'sizeGuides' | 'categories'>, product: Product): SizeGuide | undefined {
+  const id = product.sizeGuide ?? store.categories.find((c) => c.id === product.categoryId)?.sizeGuide
+  return id ? store.sizeGuides?.find((g) => g.id === id) : undefined
+}
+
+// Productos con extras, texto, galería, guía de tallas o agotados se arman en una hoja antes de agregarlos.
+export function needsConfiguration(product: Product, store?: Pick<Store, 'sizeGuides' | 'categories'>): boolean {
+  return (
+    (product.customFields?.length ?? 0) > 0 ||
+    (product.optionGroups ?? []).some(isMultiGroup) ||
+    (product.images?.length ?? 0) > 0 ||
+    hasAvailability(product) ||
+    (store ? Boolean(sizeGuideFor(store, product)) : false)
+  )
 }
 
 // ===== Campos personalizados =====
@@ -129,6 +192,7 @@ export function setQty(lines: CartLine[], key: string, qty: number): CartLine[] 
 }
 
 // Elección inicial: los grupos obligatorios toman sus primeras opciones; los opcionales quedan vacíos.
+// Si esa combinación está agotada, se usa la primera combinación disponible.
 export function defaultSelections(product: Product): Record<string, string> {
   const sel: Record<string, string> = {}
   for (const g of product.optionGroups ?? []) {
@@ -138,7 +202,9 @@ export function defaultSelections(product: Product): Record<string, string> {
       .map((o) => o.id)
       .join(',')
   }
-  return sel
+  if (!isSoldOut(product, sel)) return sel
+  const available = singleCombinations(product).find((c) => !isSoldOut(product, { ...sel, ...c }))
+  return available ? { ...sel, ...available } : sel
 }
 
 export function unitPrice(product: Product, selections: Record<string, string>): number {
@@ -151,7 +217,8 @@ export function unitPrice(product: Product, selections: Record<string, string>):
 }
 
 // El carrito guarda solo referencias; precios y nombres salen siempre del catálogo vigente.
-// Líneas con productos inactivos, eliminados, opciones inválidas o campos obligatorios vacíos se descartan.
+// Líneas con productos inactivos, eliminados, opciones inválidas o agotadas, o campos obligatorios vacíos
+// se descartan.
 export function resolveLines(store: Store, lines: CartLine[]): ResolvedLine[] {
   const resolved: ResolvedLine[] = []
   for (const line of lines) {
@@ -167,7 +234,7 @@ export function resolveLines(store: Store, lines: CartLine[]): ResolvedLine[] {
       }
       for (const option of chosen) options.push({ group: g.name, option })
     }
-    if (!valid || fieldErrors(product, line.fields).length) continue
+    if (!valid || isSoldOut(product, line.selections) || fieldErrors(product, line.fields).length) continue
     const qty = clampQty(line.qty)
     if (qty === 0) continue
     const fields = (product.customFields ?? [])

@@ -1,11 +1,13 @@
 import type { Store } from './types'
 import ferreteriaDemo from './data/ferreteria-demo.json'
 import regalosDemo from './data/regalos-demo.json'
+import ropaDemo from './data/ropa-demo.json'
 
 // Registro de tiendas. Fase 0: JSON en el repositorio. Fase 1: base de datos del microservicio.
 const registry: Record<string, Store> = {
   [ferreteriaDemo.slug]: ferreteriaDemo as unknown as Store,
   [regalosDemo.slug]: regalosDemo as unknown as Store,
+  [ropaDemo.slug]: ropaDemo as unknown as Store,
 }
 
 export const DEFAULT_STORE = ferreteriaDemo.slug

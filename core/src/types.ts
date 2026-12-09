@@ -4,6 +4,8 @@ export interface Option {
   id: string
   name: string
   priceDelta: number
+  // false = agotada en todas las combinaciones (la tienda lo marca a mano; no es stock en tiempo real).
+  available?: boolean
 }
 
 // Por defecto un grupo es de selección única obligatoria (min 1, max 1).
@@ -35,11 +37,18 @@ export interface Product {
   icon: string
   // Clave lógica ("products/tubo-pvc-agua") o URL absoluta. Ver web/src/lib/images.ts.
   image?: string
+  // Fotos adicionales para la galería de la ficha (la principal sigue siendo `image`).
+  images?: string[]
   description?: string
   badge?: string
   featured?: boolean
   active: boolean
   optionGroups?: OptionGroup[]
+  // Combinaciones agotadas, marcadas a mano: { talla: 'xl', color: 'vino' } agota esa combinación;
+  // { talla: 'xs' } agota la talla en todos los colores.
+  soldOut?: Record<string, string>[]
+  // Guía de tallas propia; si falta, se usa la de la categoría.
+  sizeGuide?: string
   customFields?: CustomField[]
   // Horas mínimas de anticipación para este producto (se suma a la regla de la tienda).
   leadHours?: number
@@ -53,6 +62,17 @@ export interface Category {
   name: string
   icon?: string
   image?: string
+  // Id de una guía en `Store.sizeGuides`.
+  sizeGuide?: string
+}
+
+// Tabla de medidas: columnas ("Talla", "Busto", "Cintura") y una fila por talla.
+export interface SizeGuide {
+  id: string
+  name: string
+  columns: string[]
+  rows: string[][]
+  note?: string
 }
 
 export interface FaqEntry {
@@ -164,6 +184,7 @@ export interface Store {
   whatsapp: string
   theme: StoreTheme
   landing?: StoreLanding
+  sizeGuides?: SizeGuide[]
   settings: StoreSettings
   bot?: BotSettings
   categories: Category[]

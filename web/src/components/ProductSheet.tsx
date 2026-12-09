@@ -5,6 +5,8 @@ import {
   formatPEN,
   groupBounds,
   isMultiGroup,
+  isOptionSoldOut,
+  isSoldOut,
   MAX_QTY,
   parseSelection,
   toggleOption,
@@ -13,13 +15,17 @@ import {
   type CartLine,
   type OptionGroup,
   type Product,
+  type SizeGuide,
 } from '@sgard/core'
+import { Gallery } from './Gallery'
 import { Media } from './Media'
+import { SizeGuideTable } from './SizeGuideTable'
 import { QtyStepper } from './QtyStepper'
 
 interface Props {
   storeSlug: string
   product: Product
+  sizeGuide?: SizeGuide
   onAdd: (line: CartLine) => void
   onClose: () => void
 }
@@ -35,16 +41,18 @@ function delta(cents: number): string {
   return cents ? `+${formatPEN(cents)}` : ''
 }
 
-// Hoja para armar un producto con extras o texto personalizado antes de agregarlo.
-export function ProductSheet({ storeSlug, product, onAdd, onClose }: Props) {
+// Hoja para armar un producto (talla y color, extras, texto personalizado) antes de agregarlo.
+export function ProductSheet({ storeSlug, product, sizeGuide, onAdd, onClose }: Props) {
   const [selections, setSelections] = useState(() => defaultSelections(product))
   const [fields, setFields] = useState<Record<string, string>>({})
   const [qty, setQty] = useState(1)
   const [showErrors, setShowErrors] = useState(false)
   const errors = fieldErrors(product, fields)
   const price = unitPrice(product, selections)
+  const soldOut = isSoldOut(product, selections)
 
   const add = () => {
+    if (soldOut) return
     if (errors.length) {
       setShowErrors(true)
       return
@@ -69,8 +77,13 @@ export function ProductSheet({ storeSlug, product, onAdd, onClose }: Props) {
           </button>
         </header>
 
-        <Media storeSlug={storeSlug} imageKey={product.image} icon={product.icon} label={product.name} className="ps-media" />
+        {product.images?.length ? (
+          <Gallery storeSlug={storeSlug} product={product} />
+        ) : (
+          <Media storeSlug={storeSlug} imageKey={product.image} icon={product.icon} label={product.name} className="ps-media" />
+        )}
         {product.description && <p className="muted">{product.description}</p>}
+        {sizeGuide && <SizeGuideTable guide={sizeGuide} />}
 
         {product.optionGroups?.map((g) => {
           const multi = isMultiGroup(g)
@@ -84,13 +97,19 @@ export function ProductSheet({ storeSlug, product, onAdd, onClose }: Props) {
               <div className="chips">
                 {g.options.map((o) => {
                   const on = chosen.includes(o.id)
+                  // Agotada siempre: no se puede elegir. Agotada solo con lo demás elegido: se puede
+                  // elegir (para cambiar después el otro grupo) y se ve tachada.
+                  const gone = o.available === false
+                  const out = gone || (!multi && isOptionSoldOut(product, selections, g.id, o.id))
                   return (
                     <button
                       key={o.id}
                       type="button"
                       role={multi ? 'checkbox' : 'radio'}
                       aria-checked={on}
-                      className={on ? 'chip on' : 'chip'}
+                      disabled={gone}
+                      aria-label={out ? `${o.name} (agotado)` : undefined}
+                      className={['chip', on && 'on', out && 'out'].filter(Boolean).join(' ')}
                       onClick={() => {
                         // En un grupo único opcional, tocar la opción elegida la quita.
                         const next =
@@ -150,10 +169,16 @@ export function ProductSheet({ storeSlug, product, onAdd, onClose }: Props) {
           </ul>
         )}
 
+        {soldOut && (
+          <p className="sold-out-note" role="status">
+            Esta combinación está agotada. Elige otra talla o color.
+          </p>
+        )}
+
         <div className="ps-foot">
           <QtyStepper value={qty} min={1} max={MAX_QTY} label={product.name} onChange={setQty} />
-          <button type="button" className="btn btn-primary ps-add" onClick={add}>
-            Agregar · {formatPEN(price * qty)}
+          <button type="button" className="btn btn-primary ps-add" onClick={add} disabled={soldOut}>
+            {soldOut ? 'Agotado' : `Agregar · ${formatPEN(price * qty)}`}
           </button>
         </div>
       </section>

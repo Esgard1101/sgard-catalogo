@@ -3,10 +3,12 @@ import {
   addItem,
   buildWhatsAppUrl,
   cartCount,
+  needsConfiguration,
   normalizePhone,
   parseStoredLines,
   resolveLines,
   setQty,
+  sizeGuideFor,
   type CartLine,
   type Checkout,
   type Product,
@@ -207,6 +209,7 @@ function Catalog({ store }: { store: Store }) {
                   variant="rail"
                   onAdd={(line) => addToCart(line, p.name)}
                   onConfigure={setConfiguring}
+                  configurable={needsConfiguration(p, store)}
                 />
               ))}
             </div>
@@ -233,6 +236,7 @@ function Catalog({ store }: { store: Store }) {
                   product={p}
                   onAdd={(line) => addToCart(line, p.name)}
                   onConfigure={setConfiguring}
+                  configurable={needsConfiguration(p, store)}
                 />
               ))}
             </div>
@@ -268,6 +272,7 @@ function Catalog({ store }: { store: Store }) {
         <ProductSheet
           storeSlug={store.slug}
           product={configuring}
+          sizeGuide={sizeGuideFor(store, configuring)}
           onAdd={(line) => addToCart(line, configuring.name)}
           onClose={() => setConfiguring(null)}
         />
