@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fogón Norteño · Monsefú (demo)</title>
+<meta name="description" content="Demo de página web para restaurante: carta con fotos, pedidos por WhatsApp, Google Maps y redes. Negocio ficticio.">
+<meta name="theme-color" content="#1c110a">
+<link rel="icon" href="/fogon/logo-mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #1c110a;
+    --bg2: #26170e;
+    --card: #2e1d12;
+    --line: rgba(243, 211, 140, .16);
+    --cream: #f6eedf;
+    --muted: #c9b79c;
+    --gold: #e2b65c;
+    --gold2: #c99a3b;
+    --clay: #b5653a;
+    --wa: #25d366;
+    --serif: 'Fraunces', Georgia, serif;
+    --sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+    --r: 22px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--cream);
+    font-family: var(--sans);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  img { display: block; max-width: 100%; }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: 480px; margin: 0 auto; position: relative; overflow: hidden; background: var(--bg); }
+
+  .demo {
+    font-size: .74rem; text-align: center; padding: 7px 14px;
+    background: #120a05; color: var(--muted); letter-spacing: .02em;
+  }
+  .demo b { color: var(--gold); font-weight: 700; }
+
+  /* barra superior */
+  .bar {
+    position: sticky; top: 0; z-index: 20;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 10px 16px;
+    background: rgba(28, 17, 10, .72);
+    backdrop-filter: blur(14px) saturate(140%);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    border-bottom: 1px solid var(--line);
+  }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand img { width: 40px; height: 40px; }
+  .brand-name { font-family: var(--serif); font-size: 1.15rem; font-weight: 700; line-height: 1; }
+  .brand-sub { font-size: .62rem; letter-spacing: .28em; color: var(--gold); font-weight: 700; margin-top: 3px; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    border-radius: 999px; font-weight: 800; font-size: .95rem;
+    padding: 14px 22px; border: 0; cursor: pointer; transition: transform .15s ease;
+  }
+  .btn:active { transform: scale(.97); }
+  .btn-gold { background: linear-gradient(135deg, #f3d38c, var(--gold2)); color: #2b1a10; box-shadow: 0 10px 28px -10px rgba(226, 182, 92, .7); }
+  .btn-ghost { background: rgba(246, 238, 223, .08); color: var(--cream); border: 1px solid rgba(246, 238, 223, .22); }
+  .btn-sm { padding: 9px 16px; font-size: .85rem; }
+
+  /* portada */
+  .hero { position: relative; min-height: 640px; display: flex; align-items: flex-end; }
+  .hero-img { position: absolute; inset: 0; overflow: hidden; }
+  .hero-img img { width: 100%; height: 100%; object-fit: cover; animation: kb 18s ease-in-out infinite alternate; }
+  @keyframes kb { from { transform: scale(1.05); } to { transform: scale(1.16) translate(-2%, -2%); } }
+  .hero::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(28,17,10,.15) 0%, rgba(28,17,10,.35) 35%, rgba(28,17,10,.94) 78%, var(--bg) 100%);
+  }
+  .hero-body { position: relative; z-index: 1; padding: 0 22px 30px; }
+  .open {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: .8rem; font-weight: 700; padding: 6px 12px; border-radius: 999px;
+    background: rgba(37, 211, 102, .14); color: #8ff0b4; border: 1px solid rgba(37, 211, 102, .35);
+  }
+  .open i { width: 8px; height: 8px; border-radius: 50%; background: var(--wa); box-shadow: 0 0 0 0 rgba(37,211,102,.7); animation: pulse 1.8s infinite; }
+  @keyframes pulse { 70% { box-shadow: 0 0 0 9px rgba(37,211,102,0); } 100% { box-shadow: 0 0 0 0 rgba(37,211,102,0); } }
+  .eyebrow { font-size: .72rem; letter-spacing: .3em; color: var(--gold); font-weight: 800; text-transform: uppercase; margin: 18px 0 10px; }
+  h1 { font-family: var(--serif); font-size: 2.75rem; line-height: 1.02; letter-spacing: -.02em; font-weight: 700; }
+  h1 em { font-style: italic; color: var(--gold); }
+  .lead { color: var(--muted); margin: 14px 0 22px; font-size: 1.02rem; }
+  .cta-row { display: flex; gap: 10px; flex-wrap: wrap; }
+  .cta-row .btn { flex: 1 1 auto; }
+
+  /* accesos */
+  .quick { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; padding: 8px 16px 6px; }
+  .quick a {
+    display: flex; flex-direction: column; align-items: center; gap: 7px;
+    padding: 14px 4px 12px; border-radius: 18px; background: var(--card); border: 1px solid var(--line);
+    font-size: .74rem; font-weight: 700; color: var(--muted);
+  }
+  .quick svg { width: 26px; height: 26px; }
+
+  section { padding: 38px 0 8px; }
+  .head { padding: 0 20px; margin-bottom: 16px; }
+  .kicker { font-size: .7rem; letter-spacing: .28em; color: var(--gold); font-weight: 800; text-transform: uppercase; }
+  h2 { font-family: var(--serif); font-size: 1.9rem; line-height: 1.1; margin-top: 6px; letter-spacing: -.01em; }
+  .head p { color: var(--muted); margin-top: 8px; font-size: .95rem; }
+
+  /* platos */
+  .rail { display: flex; gap: 14px; overflow-x: auto; padding: 4px 20px 18px; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .rail::-webkit-scrollbar { display: none; }
+  .dish {
+    flex: 0 0 72%; scroll-snap-align: start; border-radius: var(--r); overflow: hidden;
+    background: var(--card); border: 1px solid var(--line); position: relative;
+  }
+  .dish img { aspect-ratio: 1; object-fit: cover; width: 100%; }
+  .dish .tag {
+    position: absolute; top: 12px; left: 12px; font-size: .7rem; font-weight: 800; letter-spacing: .06em;
+    background: rgba(28,17,10,.78); color: var(--gold); padding: 5px 10px; border-radius: 999px; backdrop-filter: blur(6px);
+  }
+  .dish-body { padding: 14px 16px 16px; display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; }
+  .dish h3 { font-family: var(--serif); font-size: 1.2rem; line-height: 1.15; }
+  .dish p { color: var(--muted); font-size: .82rem; margin-top: 4px; }
+  .price { font-weight: 800; color: var(--gold); white-space: nowrap; font-size: 1.05rem; }
+
+  /* menú del día */
+  .menu {
+    margin: 0 16px; border-radius: 26px; overflow: hidden; position: relative; min-height: 430px;
+    display: flex; align-items: flex-end; border: 1px solid var(--line);
+  }
+  .menu img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .menu::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20,12,7,0) 15%, rgba(20,12,7,.82) 48%, rgba(20,12,7,.96) 100%); }
+  .menu-body { position: relative; z-index: 1; padding: 22px; width: 100%; }
+  .menu-price { font-family: var(--serif); font-size: 3rem; color: var(--gold); line-height: 1; }
+  .menu-price small { display: block; margin-top: 6px; font-family: var(--sans); font-size: .9rem; color: var(--muted); font-weight: 500; }
+  .menu-list { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0 16px; }
+  .menu-list span { font-size: .78rem; padding: 6px 11px; border-radius: 999px; background: rgba(246,238,223,.1); border: 1px solid rgba(246,238,223,.18); }
+
+  /* pasos + teléfono */
+  .steps { padding: 0 20px; display: grid; gap: 12px; }
+  .step { display: flex; gap: 14px; align-items: flex-start; padding: 14px; border-radius: 18px; background: var(--card); border: 1px solid var(--line); }
+  .step b {
+    flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center;
+    background: linear-gradient(135deg, #f3d38c, var(--gold2)); color: #2b1a10; font-weight: 800;
+  }
+  .step h3 { font-size: 1rem; }
+  .step p { color: var(--muted); font-size: .86rem; }
+  .phone {
+    margin: 22px auto 0; width: 82%; border-radius: 34px; padding: 10px; background: #0d0805;
+    border: 1px solid rgba(246,238,223,.14); box-shadow: 0 30px 60px -20px rgba(0,0,0,.8), 0 0 0 6px rgba(201,154,59,.08);
+  }
+  .screen { border-radius: 26px; overflow: hidden; background: #efe7dc; }
+  .wa-top { display: flex; align-items: center; gap: 10px; padding: 12px 14px; background: #075e54; color: #fff; }
+  .wa-top img { width: 32px; height: 32px; border-radius: 50%; background: #2b1a10; }
+  .wa-top strong { font-size: .9rem; display: block; line-height: 1.1; }
+  .wa-top span { font-size: .7rem; opacity: .8; }
+  .chat { padding: 14px 12px 16px; min-height: 300px; background:
+    radial-gradient(circle at 20% 20%, rgba(0,0,0,.035) 1px, transparent 1.5px) 0 0/16px 16px, #ece5dd; }
+  .bubble {
+    margin-left: auto; max-width: 92%; background: #dcf8c6; color: #1b1b1b; border-radius: 12px 4px 12px 12px;
+    padding: 10px 12px 6px; font-size: .78rem; line-height: 1.45; box-shadow: 0 1px 1px rgba(0,0,0,.12);
+    opacity: 0; transform: translateY(14px) scale(.98); transition: all .6s cubic-bezier(.2,.8,.2,1);
+  }
+  .bubble.in { opacity: 1; transform: none; }
+  .bubble hr { border: 0; border-top: 1px dashed rgba(0,0,0,.18); margin: 6px 0; }
+  .bubble .t { text-align: right; font-size: .62rem; color: #667; margin-top: 4px; }
+  .reply {
+    max-width: 75%; background: #fff; color: #1b1b1b; border-radius: 4px 12px 12px 12px; padding: 8px 12px;
+    font-size: .78rem; margin-top: 10px; box-shadow: 0 1px 1px rgba(0,0,0,.12);
+    opacity: 0; transform: translateY(14px); transition: all .6s cubic-bezier(.2,.8,.2,1) .9s;
+  }
+  .reply.in { opacity: 1; transform: none; }
+
+  /* google */
+  .gcard { margin: 0 16px; border-radius: 24px; overflow: hidden; background: #fff; color: #202124; border: 1px solid var(--line); }
+  .gmap {
+    height: 170px; position: relative;
+    background:
+      linear-gradient(90deg, transparent 47%, #fff 47%, #fff 53%, transparent 53%) 0 0/120px 120px,
+      linear-gradient(0deg, transparent 47%, #fff 47%, #fff 53%, transparent 53%) 0 0/90px 90px,
+      linear-gradient(35deg, transparent 49%, #fde293 49%, #fde293 52%, transparent 52%),
+      #e8eaed;
+  }
+  .gmap .park { position: absolute; left: 14%; top: 18%; width: 70px; height: 46px; border-radius: 10px; background: #c8e6c9; }
+  .pin { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -100%); animation: drop 1.2s cubic-bezier(.3,1.6,.5,1) both; }
+  .pin svg { width: 42px; height: 54px; filter: drop-shadow(0 6px 6px rgba(0,0,0,.3)); }
+  @keyframes drop { from { transform: translate(-50%, -260%); opacity: 0; } to { transform: translate(-50%, -100%); opacity: 1; } }
+  .gbody { padding: 16px 18px 18px; }
+  .gbody h3 { font-size: 1.25rem; font-weight: 700; font-family: Arial, sans-serif; }
+  .gmeta { font-size: .85rem; color: #5f6368; margin-top: 2px; font-family: Arial, sans-serif; }
+  .gopen { color: #188038; font-weight: 700; }
+  .gbtns { display: flex; gap: 8px; margin-top: 14px; overflow-x: auto; scrollbar-width: none; }
+  .gbtns span {
+    flex: none; display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 999px;
+    font-size: .82rem; font-weight: 600; font-family: Arial, sans-serif; border: 1px solid #dadce0; color: #1a73e8;
+  }
+  .gbtns span.main { background: #1a73e8; color: #fff; border-color: #1a73e8; }
+  .gphotos { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 4px; margin-top: 14px; border-radius: 12px; overflow: hidden; }
+  .gphotos img { aspect-ratio: 1; object-fit: cover; width: 100%; height: 100%; }
+  .note { font-size: .74rem; color: var(--muted); text-align: center; padding: 10px 24px 0; }
+
+  /* instagram */
+  .ig { margin: 0 16px; border-radius: 24px; background: var(--card); border: 1px solid var(--line); padding: 16px; }
+  .ig-top { display: flex; align-items: center; gap: 14px; }
+  .ig-ring { padding: 3px; border-radius: 50%; background: conic-gradient(#feda75, #fa7e1e, #d62976, #962fbf, #4f5bd5, #feda75); }
+  .ig-ring img { width: 64px; height: 64px; border-radius: 50%; border: 3px solid var(--card); background: #2b1a10; }
+  .ig-top strong { display: block; }
+  .ig-top span { font-size: .8rem; color: var(--muted); }
+  .ig-bio { font-size: .86rem; margin: 12px 0; color: var(--cream); }
+  .ig-bio a { color: #8ab4f8; }
+  .ig-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; border-radius: 12px; overflow: hidden; }
+  .ig-grid img { aspect-ratio: 1; object-fit: cover; width: 100%; }
+
+  /* horario */
+  .info { margin: 0 16px; border-radius: 24px; background: var(--card); border: 1px solid var(--line); overflow: hidden; }
+  .row { display: flex; justify-content: space-between; padding: 14px 18px; border-bottom: 1px solid var(--line); font-size: .92rem; }
+  .row:last-child { border: 0; }
+  .row span:first-child { color: var(--muted); }
+
+  /* cierre */
+  .closing { text-align: center; padding: 46px 24px 120px; }
+  .closing img { width: 260px; margin: 0 auto 18px; }
+  .closing p { color: var(--muted); font-size: .9rem; }
+  .sgard {
+    margin-top: 28px; padding: 18px; border-radius: 20px; border: 1px dashed rgba(226,182,92,.45);
+    background: rgba(226,182,92,.06); font-size: .88rem;
+  }
+  .sgard a { color: var(--gold); font-weight: 800; text-decoration: underline; }
+
+  /* botón flotante */
+  .float {
+    position: fixed; z-index: 30; bottom: calc(18px + env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%);
+    width: min(448px, calc(100% - 32px)); display: flex; gap: 10px;
+    transition: transform .4s cubic-bezier(.2,.8,.2,1), opacity .4s;
+  }
+  .float.hide { transform: translate(-50%, 140%); opacity: 0; pointer-events: none; }
+  .float .btn { flex: 1; box-shadow: 0 14px 30px -10px rgba(0,0,0,.7); }
+  .btn-wa { background: var(--wa); color: #06331a; flex: 0 0 54px !important; padding: 0; height: 52px; }
+  .btn-wa svg { width: 26px; height: 26px; }
+
+  .reveal { opacity: 0; transform: translateY(26px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.8,.2,1); }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .reveal, .bubble, .reply { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="demo"><b>DEMO</b> · Restaurante ficticio. Platos, precios y datos de ejemplo.</div>
+
+  <header class="bar">
+    <a class="brand" href="#">
+      <img src="/fogon/logo-mark.svg" alt="">
+      <div>
+        <div class="brand-name">Fogón Norteño</div>
+        <div class="brand-sub">MONSEFÚ</div>
+      </div>
+    </a>
+    <a class="btn btn-gold btn-sm" href="/restaurante">Pedir</a>
+  </header>
+
+  <div class="hero">
+    <div class="hero-img"><img src="/fogon/img/hero.webp" alt="Arroz con pato, cabrito y chicha morada sobre la mesa"></div>
+    <div class="hero-body">
+      <span class="open"><i></i>Abierto hoy · 11 a. m. – 5 p. m.</span>
+      <p class="eyebrow">Cocina del norte · desde el fogón</p>
+      <h1>El sabor del norte, <em>al fuego lento</em></h1>
+      <p class="lead">Arroz con pato, cabrito y ceviche como en casa. Mira la carta, elige tus platos y pide por WhatsApp.</p>
+      <div class="cta-row">
+        <a class="btn btn-gold" href="/restaurante">Ver carta y pedir →</a>
+        <a class="btn btn-ghost" href="#ubicacion">Cómo llegar</a>
+      </div>
+    </div>
+  </div>
+
+  <nav class="quick" aria-label="Accesos">
+    <a href="/restaurante">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#e2b65c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h12a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3z"/><path d="M8 9h7M8 13h7M8 17h4"/></svg>
+      Carta
+    </a>
+    <a href="#" data-wa>
+      <svg viewBox="0 0 24 24" fill="#25d366"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.2 1.3z"/></svg>
+      WhatsApp
+    </a>
+    <a href="#ubicacion">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#e2b65c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+      Ubicación
+    </a>
+    <a href="#redes">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#e2b65c" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#e2b65c"/></svg>
+      Instagram
+    </a>
+  </nav>
+
+  <section>
+    <div class="head reveal">
+      <p class="kicker">Platos de la casa</p>
+      <h2>Lo que más piden</h2>
+    </div>
+    <div class="rail">
+      <a class="dish" href="/restaurante">
+        <img src="/fogon/img/arroz-con-pato.webp" alt="Arroz con pato" loading="lazy">
+        <span class="tag">DE LA CASA</span>
+        <div class="dish-body"><div><h3>Arroz con pato</h3><p>Arroz verde y salsa criolla</p></div><span class="price">S/ 30</span></div>
+      </a>
+      <a class="dish" href="/restaurante">
+        <img src="/fogon/img/cabrito.webp" alt="Cabrito a la norteña" loading="lazy">
+        <div class="dish-body"><div><h3>Cabrito a la norteña</h3><p>Con frejoles y arroz</p></div><span class="price">S/ 32</span></div>
+      </a>
+      <a class="dish" href="/restaurante">
+        <img src="/fogon/img/ceviche.webp" alt="Ceviche de pescado" loading="lazy">
+        <div class="dish-body"><div><h3>Ceviche</h3><p>Camote y canchita</p></div><span class="price">S/ 28</span></div>
+      </a>
+      <a class="dish" href="/restaurante">
+        <img src="/fogon/img/tortilla-raya.webp" alt="Tortilla de raya" loading="lazy">
+        <div class="dish-body"><div><h3>Tortilla de raya</h3><p>Con yuca y criolla</p></div><span class="price">S/ 22</span></div>
+      </a>
+      <a class="dish" href="/restaurante">
+        <img src="/fogon/img/espesado.webp" alt="Espesado" loading="lazy">
+        <span class="tag">SOLO LUNES</span>
+        <div class="dish-body"><div><h3>Espesado</h3><p>Tradición de los lunes</p></div><span class="price">S/ 18</span></div>
+      </a>
+    </div>
+  </section>
+
+  <section>
+    <a class="menu reveal" href="/restaurante">
+      <img src="/fogon/img/menu-del-dia.webp" alt="Menú del día" loading="lazy">
+      <div class="menu-body">
+        <p class="kicker">Menú del día</p>
+        <div class="menu-price">S/ 14 <small>entrada + segundo + refresco</small></div>
+        <div class="menu-list"><span>Sopa del día</span><span>Causa</span><span>Arroz con pato</span><span>Seco de cabrito</span><span>Chicha morada</span></div>
+        <span class="btn btn-gold btn-sm">Armar mi menú →</span>
+      </div>
+    </a>
+  </section>
+
+  <section>
+    <div class="head reveal">
+      <p class="kicker">Pedidos por WhatsApp</p>
+      <h2>Pide en 3 pasos, sin llamar</h2>
+      <p>El pedido llega ordenado al restaurante: platos, opciones, dirección y total.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><b>1</b><div><h3>Elige de la carta</h3><p>Fotos y precios de cada plato.</p></div></div>
+      <div class="step reveal"><b>2</b><div><h3>Personaliza</h3><p>Presa, picante, “sin cebolla”, delivery o recojo.</p></div></div>
+      <div class="step reveal"><b>3</b><div><h3>Envía por WhatsApp</h3><p>El local confirma tu pedido y la hora.</p></div></div>
+    </div>
+    <div class="phone reveal" id="phone">
+      <div class="screen">
+        <div class="wa-top">
+          <img src="/fogon/logo-mark.svg" alt="">
+          <div><strong>Fogón Norteño</strong><span>en línea</span></div>
+        </div>
+        <div class="chat">
+          <div class="bubble">
+            <b>Nuevo pedido · Fogón Norteño</b><br>
+            Nombre: Luis<br>
+            <hr>
+            1 × Arroz con pato (Pierna, salsa criolla extra) · S/ 32.00<br>
+            <i>Indicaciones: sin ají</i><br>
+            1 × Menú del día (Causa, Seco de cabrito, Chicha) · S/ 17.00<br>
+            1 × Chicha morada (Jarra 1 L) · S/ 10.00
+            <hr>
+            Delivery · Monsefú centro: S/ 3.00<br>
+            Hora: lo antes posible<br>
+            <b>Total: S/ 62.00</b>
+            <div class="t">12:41 ✓✓</div>
+          </div>
+          <div class="reply">¡Recibido, Luis! 🔥 Sale en 25 min. Te escribimos al salir.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="ubicacion">
+    <div class="head reveal">
+      <p class="kicker">Google Maps</p>
+      <h2>Que te encuentren al buscar</h2>
+      <p>Pin, horario, fotos y botón de “Cómo llegar”, listos en Google.</p>
+    </div>
+    <div class="gcard reveal">
+      <div class="gmap">
+        <div class="park"></div>
+        <div class="pin"><svg viewBox="0 0 42 54"><path d="M21 0C9.4 0 0 9.2 0 20.6 0 36 21 54 21 54s21-18 21-33.4C42 9.2 32.6 0 21 0z" fill="#ea4335"/><circle cx="21" cy="20" r="8" fill="#a50e0e"/></svg></div>
+      </div>
+      <div class="gbody">
+        <h3>Fogón Norteño</h3>
+        <div class="gmeta">Restaurante de comida norteña · Monsefú</div>
+        <div class="gmeta"><span class="gopen">Abierto</span> · Cierra a las 5 p. m.</div>
+        <div class="gbtns">
+          <span class="main">➤ Cómo llegar</span><span>☎ Llamar</span><span>🍽 Carta</span><span>💬 WhatsApp</span>
+        </div>
+        <div class="gphotos">
+          <img src="/fogon/img/arroz-con-pato.webp" alt="" loading="lazy">
+          <img src="/fogon/img/ceviche.webp" alt="" loading="lazy">
+          <img src="/fogon/img/chicha-morada.webp" alt="" loading="lazy">
+        </div>
+      </div>
+    </div>
+    <p class="note">Maqueta de referencia: así se vería la ficha. No es una ficha publicada.</p>
+  </section>
+
+  <section id="redes">
+    <div class="head reveal">
+      <p class="kicker">Instagram y Facebook</p>
+      <h2>Redes que dan hambre</h2>
+      <p>Perfil con identidad, enlace a la carta y publicaciones de los platos.</p>
+    </div>
+    <div class="ig reveal">
+      <div class="ig-top">
+        <div class="ig-ring"><img src="/fogon/logo-mark.svg" alt=""></div>
+        <div><strong>fogon.norteno</strong><span>Restaurante · Monsefú</span></div>
+      </div>
+      <p class="ig-bio">🔥 Cocina del norte al fuego lento<br>📍 Monsefú · 🛵 Delivery<br><a href="/restaurante">Pide aquí 👉 carta y WhatsApp</a></p>
+      <div class="ig-grid">
+        <img src="/fogon/img/arroz-con-pato.webp" alt="" loading="lazy">
+        <img src="/fogon/img/cabrito.webp" alt="" loading="lazy">
+        <img src="/fogon/img/ceviche.webp" alt="" loading="lazy">
+        <img src="/fogon/img/causa.webp" alt="" loading="lazy">
+        <img src="/fogon/img/king-kong.webp" alt="" loading="lazy">
+        <img src="/fogon/img/sudado.webp" alt="" loading="lazy">
+      </div>
+    </div>
+    <p class="note">Usuario y perfil de ejemplo.</p>
+  </section>
+
+  <section>
+    <div class="head reveal">
+      <p class="kicker">Visítanos</p>
+      <h2>Horario y ubicación</h2>
+    </div>
+    <div class="info reveal">
+      <div class="row"><span>Lunes a domingo</span><span>11 a. m. – 5 p. m.</span></div>
+      <div class="row"><span>Dirección</span><span>Ficticia, Monsefú</span></div>
+      <div class="row"><span>Delivery</span><span>Monsefú y Chiclayo</span></div>
+      <div class="row"><span>Pagos</span><span>Yape · Plin · Efectivo</span></div>
+    </div>
+  </section>
+
+  <div class="closing">
+    <img src="/fogon/logo.svg" alt="Fogón Norteño · Monsefú · Cocina del norte">
+    <p>Restaurante imaginario creado para mostrar lo que puede tener tu restaurante.</p>
+    <div class="sgard">
+      ¿Quieres esto para tu restaurante?<br>Página, carta con pedidos por WhatsApp, Google Maps y redes.<br><br>
+      <a href="#" data-sales>Escríbele a Esgardo · SGARD</a>
+    </div>
+  </div>
+
+  <div class="float hide">
+    <a class="btn btn-gold" href="/restaurante">Ver carta y pedir</a>
+    <a class="btn btn-wa" href="#" data-wa aria-label="WhatsApp">
+      <svg viewBox="0 0 24 24" fill="#06331a"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.2 1.3z"/></svg>
+    </a>
+  </div>
+</div>
+
+<script>
+  // Número de prueba de SGARD: en la demo los mensajes llegan a Esgardo, no a un restaurante.
+  const PHONE = '51926735829'
+  const wa = (t) => `https://wa.me/${PHONE}?text=${encodeURIComponent(t)}`
+  document.querySelectorAll('[data-wa]').forEach((a) => {
+    a.href = wa('Hola, vi la demo de Fogón Norteño y tengo una consulta.')
+    a.target = '_blank'; a.rel = 'noopener'
+  })
+  document.querySelectorAll('[data-sales]').forEach((a) => {
+    a.href = wa('Hola Esgardo, vi la demo de Fogón Norteño y quiero algo así para mi restaurante.')
+    a.target = '_blank'; a.rel = 'noopener'
+  })
+
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      if (!e.isIntersecting) continue
+      e.target.classList.add('in')
+      if (e.target.id === 'phone') {
+        e.target.querySelector('.bubble').classList.add('in')
+        e.target.querySelector('.reply').classList.add('in')
+      }
+      io.unobserve(e.target)
+    }
+  }, { threshold: 0.18 })
+  document.querySelectorAll('.reveal').forEach((el) => io.observe(el))
+
+  // La barra flotante aparece cuando los botones de la portada salen de la pantalla.
+  const float = document.querySelector('.float')
+  new IntersectionObserver(([e]) => float.classList.toggle('hide', e.isIntersecting))
+    .observe(document.querySelector('.cta-row'))
+</script>
+</body>
+</html>

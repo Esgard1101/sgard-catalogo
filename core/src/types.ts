@@ -178,6 +178,8 @@ export interface Store {
   // Ruta corta pública: "regalos" → /regalos abre esta tienda.
   path?: string
   name: string
+  // Logo (URL o ruta pública, ej. /fogon/logo-mark.svg). Sin logo se muestran las iniciales.
+  logo?: string
   tagline: string
   demo: boolean
   currency: 'PEN'

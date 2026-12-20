@@ -1,0 +1,646 @@
+{
+  "slug": "restaurante-demo",
+  "path": "restaurante",
+  "name": "Fogón Norteño",
+  "logo": "/fogon/logo-mark.svg",
+  "tagline": "Comida norteña · carta y pedidos por WhatsApp",
+  "demo": true,
+  "currency": "PEN",
+  "whatsapp": "",
+  "theme": {
+    "primary": "#7a4a24",
+    "primaryText": "#ffffff",
+    "accent": "#8a5a12",
+    "accentDark": "#e5b766"
+  },
+  "landing": {
+    "greeting": "¡Buen provecho! 🍽️ ¿Qué se te antoja hoy?",
+    "headline": "La carta de la casa, lista para pedir",
+    "subheadline": "Elige tus platos, arma tu pedido y envíalo por WhatsApp. El local confirma y te avisa.",
+    "cta": "Ver la carta",
+    "heroImage": "hero",
+    "heroIcon": "🍲",
+    "searchPlaceholder": "Busca: arroz con pato, cabrito, ceviche…",
+    "highlights": [
+      {
+        "icon": "📋",
+        "title": "Carta con fotos",
+        "text": "Platos y precios al día."
+      },
+      {
+        "icon": "🛵",
+        "title": "Delivery o recojo",
+        "text": "Ves el costo antes de enviar."
+      },
+      {
+        "icon": "💬",
+        "title": "Pedido por WhatsApp",
+        "text": "Llega ordenado al local."
+      }
+    ],
+    "hours": "Lun a dom · 11 a. m. – 5 p. m. (ficticio)",
+    "address": "Dirección ficticia de demostración, Monsefú",
+    "promo": {
+      "eyebrow": "Carta de ejemplo",
+      "title": "Menú del día",
+      "text": "Entrada, segundo y refresco. Tú eliges cada uno.",
+      "cta": "Ver menú",
+      "categoryId": "menu",
+      "image": "promo",
+      "icon": "🥘"
+    }
+  },
+  "settings": {
+    "pickupAddress": "Recojo en el local (dirección ficticia de demostración, Monsefú)",
+    "deliveryNote": "El costo depende de la zona. Si tu zona no aparece, elige «Otra zona» y lo coordinamos.",
+    "payments": [
+      "Yape",
+      "Plin",
+      "Efectivo"
+    ],
+    "scheduling": {
+      "minLeadHours": 0,
+      "maxDaysAhead": 1,
+      "slots": [
+        {
+          "id": "ya",
+          "label": "Lo antes posible"
+        },
+        {
+          "id": "12",
+          "label": "12:00 – 1:00 p. m."
+        },
+        {
+          "id": "13",
+          "label": "1:00 – 2:00 p. m."
+        },
+        {
+          "id": "14",
+          "label": "2:00 – 3:00 p. m."
+        },
+        {
+          "id": "15",
+          "label": "3:00 – 4:00 p. m."
+        }
+      ],
+      "note": "Pedidos para hoy o mañana. El local confirma la hora por WhatsApp."
+    },
+    "deliveryZones": [
+      {
+        "id": "centro",
+        "name": "Monsefú centro",
+        "fee": 300
+      },
+      {
+        "id": "alrededores",
+        "name": "Alrededores de Monsefú",
+        "fee": 500
+      },
+      {
+        "id": "chiclayo",
+        "name": "Chiclayo",
+        "fee": 1000
+      },
+      {
+        "id": "otra",
+        "name": "Otra zona",
+        "fee": null
+      }
+    ],
+    "faq": [
+      {
+        "id": "horario",
+        "question": "¿Qué horario tienen?",
+        "keywords": [
+          "horario",
+          "abren",
+          "atienden",
+          "hora",
+          "cierran"
+        ],
+        "answer": "Atendemos de lunes a domingo de 11 a. m. a 5 p. m. (horario de ejemplo)."
+      },
+      {
+        "id": "delivery",
+        "question": "¿Hacen delivery?",
+        "keywords": [
+          "delivery",
+          "envio",
+          "llevan",
+          "zona",
+          "chiclayo"
+        ],
+        "answer": "Sí, en Monsefú y alrededores; a Chiclayo con costo adicional. El costo aparece al elegir tu zona."
+      },
+      {
+        "id": "menu",
+        "question": "¿Cuál es el menú de hoy?",
+        "keywords": [
+          "menu",
+          "hoy",
+          "dia",
+          "almuerzo"
+        ],
+        "answer": "En la sección Menú del día eliges entrada, segundo y refresco. Si algo se acabó, te avisamos al confirmar."
+      },
+      {
+        "id": "pago",
+        "question": "¿Cómo pago?",
+        "keywords": [
+          "pago",
+          "yape",
+          "plin",
+          "efectivo"
+        ],
+        "answer": "Por Yape o Plin cuando confirmamos tu pedido, o en efectivo al recibir."
+      }
+    ]
+  },
+  "categories": [
+    {
+      "id": "menu",
+      "name": "Menú del día",
+      "icon": "🥘",
+      "image": "categories/menu"
+    },
+    {
+      "id": "norte",
+      "name": "Platos norteños",
+      "icon": "🍲",
+      "image": "categories/norte"
+    },
+    {
+      "id": "marinos",
+      "name": "Marinos",
+      "icon": "🐟",
+      "image": "categories/marinos"
+    },
+    {
+      "id": "entradas",
+      "name": "Entradas",
+      "icon": "🥔",
+      "image": "categories/entradas"
+    },
+    {
+      "id": "bebidas",
+      "name": "Bebidas",
+      "icon": "🥤",
+      "image": "categories/bebidas"
+    },
+    {
+      "id": "postres",
+      "name": "Postres",
+      "icon": "🍮",
+      "image": "categories/postres"
+    }
+  ],
+  "products": [
+    {
+      "id": "menu-del-dia",
+      "categoryId": "menu",
+      "name": "Menú del día",
+      "unit": "menú",
+      "price": 1400,
+      "icon": "🥘",
+      "image": "products/menu-del-dia",
+      "description": "Entrada + segundo + refresco. Eliges cada uno.",
+      "badge": "Hoy",
+      "featured": true,
+      "active": true,
+      "optionGroups": [
+        {
+          "id": "entrada",
+          "name": "Entrada",
+          "options": [
+            {
+              "id": "sopa",
+              "name": "Sopa del día",
+              "priceDelta": 0
+            },
+            {
+              "id": "causa",
+              "name": "Causa",
+              "priceDelta": 0
+            },
+            {
+              "id": "huancaina",
+              "name": "Papa a la huancaína",
+              "priceDelta": 0
+            }
+          ]
+        },
+        {
+          "id": "segundo",
+          "name": "Segundo",
+          "options": [
+            {
+              "id": "pollo",
+              "name": "Pollo guisado",
+              "priceDelta": 0
+            },
+            {
+              "id": "pato",
+              "name": "Arroz con pato",
+              "priceDelta": 300
+            },
+            {
+              "id": "seco",
+              "name": "Seco de cabrito",
+              "priceDelta": 300
+            },
+            {
+              "id": "pescado",
+              "name": "Pescado frito",
+              "priceDelta": 0,
+              "available": false
+            }
+          ]
+        },
+        {
+          "id": "refresco",
+          "name": "Refresco",
+          "options": [
+            {
+              "id": "chicha",
+              "name": "Chicha morada",
+              "priceDelta": 0
+            },
+            {
+              "id": "maracuya",
+              "name": "Maracuyá",
+              "priceDelta": 0
+            }
+          ]
+        }
+      ],
+      "customFields": [
+        {
+          "id": "indicaciones",
+          "label": "Indicaciones",
+          "placeholder": "Ej.: sin cebolla, cremas aparte",
+          "maxLength": 80
+        }
+      ],
+      "tags": [
+        "menu",
+        "almuerzo",
+        "economico",
+        "dia"
+      ]
+    },
+    {
+      "id": "arroz-con-pato",
+      "categoryId": "norte",
+      "name": "Arroz con pato",
+      "unit": "plato",
+      "price": 3000,
+      "icon": "🦆",
+      "image": "products/arroz-con-pato",
+      "description": "Arroz verde al culantro con presa de pato y salsa criolla.",
+      "badge": "De la casa",
+      "featured": true,
+      "active": true,
+      "optionGroups": [
+        {
+          "id": "presa",
+          "name": "Presa",
+          "options": [
+            {
+              "id": "pierna",
+              "name": "Pierna",
+              "priceDelta": 0
+            },
+            {
+              "id": "pecho",
+              "name": "Pecho",
+              "priceDelta": 0
+            }
+          ]
+        },
+        {
+          "id": "extras",
+          "name": "Extras",
+          "min": 0,
+          "max": 2,
+          "options": [
+            {
+              "id": "arroz",
+              "name": "Porción extra de arroz",
+              "priceDelta": 500
+            },
+            {
+              "id": "criolla",
+              "name": "Salsa criolla extra",
+              "priceDelta": 200
+            }
+          ]
+        }
+      ],
+      "customFields": [
+        {
+          "id": "indicaciones",
+          "label": "Indicaciones",
+          "placeholder": "Ej.: sin ají, cremas aparte",
+          "maxLength": 80
+        }
+      ],
+      "tags": [
+        "pato",
+        "arroz",
+        "norteno",
+        "chiclayano"
+      ]
+    },
+    {
+      "id": "cabrito",
+      "categoryId": "norte",
+      "name": "Cabrito a la norteña",
+      "unit": "plato",
+      "price": 3200,
+      "icon": "🍖",
+      "image": "products/cabrito",
+      "description": "Cabrito guisado con chicha de jora y loche.",
+      "featured": true,
+      "active": true,
+      "optionGroups": [
+        {
+          "id": "acompanamiento",
+          "name": "Acompañamiento",
+          "options": [
+            {
+              "id": "frejoles",
+              "name": "Arroz y frejoles",
+              "priceDelta": 0
+            },
+            {
+              "id": "yuca",
+              "name": "Arroz y yuca",
+              "priceDelta": 0
+            }
+          ]
+        }
+      ],
+      "customFields": [
+        {
+          "id": "indicaciones",
+          "label": "Indicaciones",
+          "placeholder": "Ej.: más jugo, sin ají",
+          "maxLength": 80
+        }
+      ],
+      "tags": [
+        "cabrito",
+        "seco",
+        "norteno"
+      ]
+    },
+    {
+      "id": "espesado",
+      "categoryId": "norte",
+      "name": "Espesado",
+      "unit": "plato",
+      "price": 1800,
+      "icon": "🍲",
+      "image": "products/espesado",
+      "description": "Plato tradicional de los lunes: choclo, loche y carne.",
+      "badge": "Solo lunes",
+      "active": true,
+      "tags": [
+        "espesado",
+        "lunes",
+        "tradicional"
+      ]
+    },
+    {
+      "id": "chirimpico",
+      "categoryId": "norte",
+      "name": "Chirimpico",
+      "unit": "plato",
+      "price": 1800,
+      "icon": "🍛",
+      "image": "products/chirimpico",
+      "description": "Guiso norteño de menudencia de cabrito con zapallo.",
+      "active": true,
+      "tags": [
+        "chirimpico",
+        "tradicional"
+      ]
+    },
+    {
+      "id": "ceviche",
+      "categoryId": "marinos",
+      "name": "Ceviche de pescado",
+      "unit": "plato",
+      "price": 2800,
+      "icon": "🐟",
+      "image": "products/ceviche",
+      "description": "Pescado del día con limón, cebolla, camote y canchita.",
+      "featured": true,
+      "active": true,
+      "optionGroups": [
+        {
+          "id": "tamano",
+          "name": "Tamaño",
+          "options": [
+            {
+              "id": "personal",
+              "name": "Personal",
+              "priceDelta": 0
+            },
+            {
+              "id": "compartir",
+              "name": "Para compartir",
+              "priceDelta": 2000
+            }
+          ]
+        },
+        {
+          "id": "picante",
+          "name": "Picante",
+          "options": [
+            {
+              "id": "sin",
+              "name": "Sin ají",
+              "priceDelta": 0
+            },
+            {
+              "id": "normal",
+              "name": "Normal",
+              "priceDelta": 0
+            },
+            {
+              "id": "picante",
+              "name": "Bien picante",
+              "priceDelta": 0
+            }
+          ]
+        }
+      ],
+      "tags": [
+        "ceviche",
+        "pescado",
+        "marino"
+      ]
+    },
+    {
+      "id": "tortilla-raya",
+      "categoryId": "marinos",
+      "name": "Tortilla de raya",
+      "unit": "plato",
+      "price": 2200,
+      "icon": "🍳",
+      "image": "products/tortilla-raya",
+      "description": "Tortilla norteña de raya con yuca y salsa criolla.",
+      "active": true,
+      "tags": [
+        "raya",
+        "tortilla",
+        "marino"
+      ]
+    },
+    {
+      "id": "sudado",
+      "categoryId": "marinos",
+      "name": "Sudado de pescado",
+      "unit": "plato",
+      "price": 3000,
+      "icon": "🍲",
+      "image": "products/sudado",
+      "description": "Filete en jugo de tomate, cebolla y chicha de jora, con arroz y yuca.",
+      "active": true,
+      "tags": [
+        "sudado",
+        "pescado",
+        "marino"
+      ]
+    },
+    {
+      "id": "causa",
+      "categoryId": "entradas",
+      "name": "Causa ferreñafana",
+      "unit": "porción",
+      "price": 1500,
+      "icon": "🥔",
+      "image": "products/causa",
+      "description": "Papa amarilla con pescado, huevo y aceituna.",
+      "active": true,
+      "tags": [
+        "causa",
+        "entrada"
+      ]
+    },
+    {
+      "id": "papa-huancaina",
+      "categoryId": "entradas",
+      "name": "Papa a la huancaína",
+      "unit": "porción",
+      "price": 1200,
+      "icon": "🥔",
+      "image": "products/papa-huancaina",
+      "description": "Papa sancochada con crema de ají amarillo y huevo.",
+      "active": true,
+      "tags": [
+        "papa",
+        "huancaina",
+        "entrada"
+      ]
+    },
+    {
+      "id": "chicha-morada",
+      "categoryId": "bebidas",
+      "name": "Chicha morada",
+      "unit": "pedido",
+      "price": 1000,
+      "icon": "🍇",
+      "image": "products/chicha-morada",
+      "description": "Preparada en casa con maíz morado y fruta. En jarra de 1 L o vaso.",
+      "active": true,
+      "optionGroups": [
+        {
+          "id": "tamano",
+          "name": "Tamaño",
+          "options": [
+            {
+              "id": "jarra",
+              "name": "Jarra 1 L",
+              "priceDelta": 0
+            },
+            {
+              "id": "vaso",
+              "name": "Vaso",
+              "priceDelta": -600
+            }
+          ]
+        }
+      ],
+      "tags": [
+        "chicha",
+        "refresco",
+        "bebida"
+      ]
+    },
+    {
+      "id": "maracuya",
+      "categoryId": "bebidas",
+      "name": "Refresco de maracuyá",
+      "unit": "jarra 1 L",
+      "price": 1000,
+      "icon": "🥤",
+      "image": "products/maracuya",
+      "description": "Natural, endulzado al gusto.",
+      "active": true,
+      "tags": [
+        "maracuya",
+        "refresco",
+        "bebida"
+      ]
+    },
+    {
+      "id": "chicha-jora",
+      "categoryId": "bebidas",
+      "name": "Chicha de jora",
+      "unit": "vaso",
+      "price": 500,
+      "icon": "🍺",
+      "image": "products/chicha-jora",
+      "description": "Bebida tradicional de maíz fermentado.",
+      "active": true,
+      "tags": [
+        "chicha",
+        "jora",
+        "bebida"
+      ]
+    },
+    {
+      "id": "king-kong",
+      "categoryId": "postres",
+      "name": "King kong de manjar",
+      "unit": "porción",
+      "price": 800,
+      "icon": "🍪",
+      "image": "products/king-kong",
+      "description": "Galleta artesanal rellena de manjar blanco y dulce de piña.",
+      "active": true,
+      "tags": [
+        "king kong",
+        "postre",
+        "dulce"
+      ]
+    },
+    {
+      "id": "arroz-con-leche",
+      "categoryId": "postres",
+      "name": "Arroz con leche",
+      "unit": "vaso",
+      "price": 600,
+      "icon": "🍮",
+      "image": "products/arroz-con-leche",
+      "description": "Con canela y clavo de olor.",
+      "active": true,
+      "tags": [
+        "arroz con leche",
+        "postre"
+      ]
+    }
+  ]
+}

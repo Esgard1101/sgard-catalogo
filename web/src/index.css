@@ -79,6 +79,12 @@
   box-shadow: 0 6px 16px -6px var(--primary);
 }
 
+.logo-img {
+  padding: 0;
+  border-radius: 50%;
+  background: transparent;
+}
+
 .icon-btn {
   flex: none;
   width: 48px;

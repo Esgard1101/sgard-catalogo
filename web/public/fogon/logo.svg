@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 120" role="img" aria-label="Fogón Norteño · Monsefú">
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f3d38c"/>
+      <stop offset="1" stop-color="#c99a3b"/>
+    </linearGradient>
+  </defs>
+  <svg x="0" y="0" width="120" height="120" viewBox="0 0 120 120">
+  <defs>
+    <linearGradient id="flame" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#e0662b"/>
+      <stop offset=".55" stop-color="#f2a33a"/>
+      <stop offset="1" stop-color="#ffd77a"/>
+    </linearGradient>
+    <linearGradient id="clay" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c8784a"/>
+      <stop offset="1" stop-color="#8f4a26"/>
+    </linearGradient>
+    <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f3d38c"/>
+      <stop offset=".5" stop-color="#c99a3b"/>
+      <stop offset="1" stop-color="#8a6420"/>
+    </linearGradient>
+  </defs>
+  <circle cx="60" cy="60" r="58" fill="#2b1a10"/>
+  <circle cx="60" cy="60" r="53.5" fill="none" stroke="url(#ring)" stroke-width="3"/>
+  <circle cx="60" cy="60" r="48" fill="none" stroke="#c99a3b" stroke-opacity=".35" stroke-width="1" stroke-dasharray="2 3"/>
+  <!-- llama -->
+  <path d="M60 17c7 11 17 18 15 31-1 8-7 13-15 13s-14-5-15-13c-1-9 6-14 9-22 1 6 4 9 6 10 1-6 1-12 0-19z" fill="url(#flame)"/>
+  <path d="M60 36c4 6 8 9 7 15-1 4-3 6-7 6s-6-2-7-6c0-5 4-7 5-11 1 2 2 3 2 4 1-3 0-5 0-8z" fill="#fff1c4" fill-opacity=".9"/>
+  <!-- olla de barro -->
+  <rect x="18" y="66" width="12" height="7" rx="3.5" fill="#8f4a26"/>
+  <rect x="90" y="66" width="12" height="7" rx="3.5" fill="#8f4a26"/>
+  <path d="M28 66h64c0 20-13 32-32 32S28 86 28 66z" fill="url(#clay)"/>
+  <rect x="24" y="60" width="72" height="9" rx="4.5" fill="#d48a5a"/>
+  <path d="M33 78h54" stroke="#f3d38c" stroke-opacity=".75" stroke-width="2" stroke-linecap="round"/>
+  <path d="M38 84l4 4 4-4 4 4 4-4 4 4 4-4 4 4 4-4 4 4 4-4" fill="none" stroke="#f3d38c" stroke-opacity=".6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+  <text x="138" y="62" font-family="Fraunces, 'Playfair Display', Georgia, serif" font-size="46" font-weight="700" fill="#f6eedf" letter-spacing="-1">Fogón</text>
+  <text x="140" y="92" font-family="'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif" font-size="17" font-weight="700" fill="url(#gold)" letter-spacing="7">NORTEÑO</text>
+  <text x="140" y="112" font-family="'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif" font-size="11" font-weight="500" fill="#c9b79c" letter-spacing="3">MONSEFÚ · COCINA DEL NORTE</text>
+</svg>

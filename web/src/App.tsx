@@ -152,9 +152,13 @@ function Catalog({ store }: { store: Store }) {
       <header className="top glass glass-blur">
         <div className="top-row">
           <div className="brand">
-            <span className="logo" aria-hidden="true">
-              {logo}
-            </span>
+            {store.logo ? (
+              <img className="logo logo-img" src={store.logo} alt="" aria-hidden="true" />
+            ) : (
+              <span className="logo" aria-hidden="true">
+                {logo}
+              </span>
+            )}
             <div>
               {store.landing?.greeting && <p className="greeting">{store.landing.greeting}</p>}
               <p className="brand-name">{store.name}</p>
